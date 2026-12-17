@@ -2,7 +2,7 @@
 
 スターバックスのおすすめカスタムを探して、レジで読み上げる文を表示・コピーできる非公式ファンサイト。
 
-- 公開中: https://falling-block-22b0.saladbowl.workers.dev/
+- 公開中: https://coffeecustom.tsuna-dayo.workers.dev/
 - このリポジトリは **非公開**（バックアップ用）
 
 ## フォルダ
