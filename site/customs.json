@@ -1,0 +1,532 @@
+{
+  "updated": "2026-12-16",
+  "formUrl": "",
+  "note": "有料カスタムは1つにつき+55円が目安（シトラス果肉など+110円のものもあり）。豆乳への変更は無料、スターバックス ラテならオーツ・アーモンドへの変更も無料です。店舗や時期で変わるので、注文時にご確認ください。",
+  "items": [
+    {
+      "id": "strawberry-rouge-frap",
+      "title": "ホイップ増しで ルージュをケーキ風に",
+      "drink": "ストロベリー ルージュ フラペチーノ",
+      "hot": false,
+      "category": "フラペチーノ",
+      "tags": [
+        "新作",
+        "ホリデー",
+        "いちご",
+        "甘め"
+      ],
+      "isNew": true,
+      "since": "2026-12-04",
+      "customs": [
+        {
+          "label": "ホイップクリーム多め",
+          "paid": false
+        },
+        {
+          "label": "チョコレートソース追加",
+          "paid": false
+        }
+      ],
+      "comment": "いちご×ホワイトモカにチョコを足して、無料でショートケーキ気分に。",
+      "source": "web",
+      "color": "#D9415E",
+      "flavor": "strawberry",
+      "sizes": [
+        "Tall"
+      ]
+    },
+    {
+      "id": "joyful-strawberry-latte",
+      "title": "はちみつで丸く ジョイフル いちごティー",
+      "drink": "ジョイフルメドレー ストロベリー クリーミー ティー ラテ",
+      "hot": false,
+      "category": "ティー",
+      "tags": [
+        "新作",
+        "ホリデー",
+        "いちご",
+        "無料だけ"
+      ],
+      "isNew": true,
+      "since": "2026-11-02",
+      "customs": [
+        {
+          "label": "氷少なめ",
+          "paid": false
+        },
+        {
+          "label": "はちみつを入れる",
+          "paid": false,
+          "self": true
+        }
+      ],
+      "comment": "アイス限定。氷控えめ＋はちみつで、紅茶といちごの味がしっかり。",
+      "source": "web",
+      "color": "#F2A7B5",
+      "flavor": "strawberry",
+      "sizes": [
+        "Tall"
+      ]
+    },
+    {
+      "id": "earlgrey-choco-frap",
+      "title": "チョコ二段がけ アールグレイ",
+      "drink": "アールグレイ チョコレート フラペチーノ",
+      "hot": false,
+      "category": "フラペチーノ",
+      "tags": [
+        "新作",
+        "ホリデー",
+        "チョコ"
+      ],
+      "isNew": true,
+      "since": "2026-11-02",
+      "customs": [
+        {
+          "label": "チョコレートソース追加",
+          "paid": false
+        },
+        {
+          "label": "チョコレートチップ追加",
+          "paid": true
+        }
+      ],
+      "comment": "紅茶の香りはそのままに、ソースとチップでチョコ感を濃いめに。",
+      "source": "web",
+      "color": "#6B4A3A",
+      "flavor": "chocolate",
+      "sizes": [
+        "Tall"
+      ]
+    },
+    {
+      "id": "royal-milk-tea-honey",
+      "title": "オーツ×はちみつ ロイヤルミルクティー",
+      "drink": "ロイヤル ミルク ティー",
+      "hot": true,
+      "category": "ティー",
+      "tags": [
+        "新作",
+        "ホリデー",
+        "あったか"
+      ],
+      "isNew": true,
+      "since": "2026-11-02",
+      "customs": [
+        {
+          "label": "ミルクをオーツミルクに変更",
+          "paid": true
+        },
+        {
+          "label": "はちみつを入れる",
+          "paid": false,
+          "self": true
+        }
+      ],
+      "comment": "ホット限定の新作。香ばしいオーツと蜂蜜でほっとする甘さに。",
+      "source": "web",
+      "color": "#C8A27C",
+      "flavor": "tea",
+      "sizes": [
+        "Tall"
+      ]
+    },
+    {
+      "id": "vanilla-frap-coffee",
+      "title": "大人のバニラ フラペチーノ",
+      "drink": "バニラ クリーム フラペチーノ",
+      "hot": false,
+      "category": "フラペチーノ",
+      "tags": [
+        "定番",
+        "コーヒー濃いめ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "エスプレッソショット追加",
+          "paid": true
+        },
+        {
+          "label": "チョコレートソース追加",
+          "paid": false
+        }
+      ],
+      "comment": "バニラの甘さに、コーヒーとチョコでほろ苦さを重ねる王道。",
+      "source": "web",
+      "color": "#F3E9D2",
+      "flavor": "vanilla"
+    },
+    {
+      "id": "caramel-frap-sauce",
+      "title": "ソース増しで キャラメル フラペチーノ",
+      "drink": "キャラメル フラペチーノ",
+      "hot": false,
+      "category": "フラペチーノ",
+      "tags": [
+        "定番",
+        "甘め",
+        "無料だけ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "キャラメルソース多め",
+          "paid": false
+        },
+        {
+          "label": "ホイップクリーム多め",
+          "paid": false
+        }
+      ],
+      "comment": "追加料金なしで、とろっとしたキャラメル感をアップ。",
+      "source": "web",
+      "color": "#C68642",
+      "flavor": "caramel"
+    },
+    {
+      "id": "matcha-frap-whitemocha",
+      "title": "ミルキー抹茶 フラペチーノ",
+      "drink": "抹茶 クリーム フラペチーノ",
+      "hot": false,
+      "category": "フラペチーノ",
+      "tags": [
+        "定番",
+        "抹茶",
+        "甘め"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "ホワイトモカシロップ追加",
+          "paid": true
+        },
+        {
+          "label": "ミルクを豆乳に変更",
+          "paid": false
+        }
+      ],
+      "comment": "ホワイトモカで抹茶がまろやかに。豆乳でコクも足せます。",
+      "source": "web",
+      "color": "#7FA65A",
+      "flavor": "matcha"
+    },
+    {
+      "id": "dark-mocha-chip-more",
+      "title": "ザクザク増量 ダークモカチップ",
+      "drink": "ダーク モカ チップ フラペチーノ",
+      "hot": false,
+      "category": "フラペチーノ",
+      "tags": [
+        "定番",
+        "チョコ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "チョコレートチップ追加",
+          "paid": true
+        },
+        {
+          "label": "ホイップクリーム多め",
+          "paid": false
+        }
+      ],
+      "comment": "チップを増やして食感重視に。チョコ好きならこれ。",
+      "source": "web",
+      "color": "#4A3226",
+      "flavor": "chocolate"
+    },
+    {
+      "id": "latte-oat-vanilla",
+      "title": "オーツで軽く バニララテ",
+      "drink": "スターバックス ラテ",
+      "hot": true,
+      "category": "ラテ",
+      "tags": [
+        "定番",
+        "やさしい甘さ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "ミルクをオーツミルクに変更",
+          "paid": false
+        },
+        {
+          "label": "バニラシロップ追加",
+          "paid": true
+        }
+      ],
+      "comment": "ラテならオーツ変更は無料。バニラで香ばしさが引き立ちます。",
+      "source": "web",
+      "color": "#D9C2A0",
+      "flavor": "vanilla"
+    },
+    {
+      "id": "caramel-macchiato-double",
+      "title": "濃いめキャラメル マキアート",
+      "drink": "キャラメル マキアート",
+      "hot": true,
+      "category": "ラテ",
+      "tags": [
+        "定番",
+        "コーヒー濃いめ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "キャラメルソース多め",
+          "paid": false
+        },
+        {
+          "label": "エスプレッソショット追加",
+          "paid": true
+        }
+      ],
+      "comment": "甘さもコーヒーの苦みも強めにした、しっかり派向け。",
+      "source": "web",
+      "color": "#B5783A",
+      "flavor": "caramel"
+    },
+    {
+      "id": "white-mocha-light",
+      "title": "甘さひかえめ ホワイトモカ",
+      "drink": "ホワイト モカ",
+      "hot": true,
+      "category": "ラテ",
+      "tags": [
+        "定番",
+        "すっきり",
+        "無料だけ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "シロップ少なめ",
+          "paid": false
+        },
+        {
+          "label": "ミルクを無脂肪乳に変更",
+          "paid": false
+        }
+      ],
+      "comment": "追加料金なしで、軽めに飲みたい日にちょうどいい。",
+      "source": "web",
+      "color": "#EFE4D3",
+      "flavor": "whitemocha"
+    },
+    {
+      "id": "caffe-mocha-rich",
+      "title": "チョコ濃厚 カフェモカ",
+      "drink": "カフェ モカ",
+      "hot": true,
+      "category": "ラテ",
+      "tags": [
+        "定番",
+        "チョコ",
+        "無料だけ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "チョコレートソース追加",
+          "paid": false
+        },
+        {
+          "label": "ホイップクリーム多め",
+          "paid": false
+        }
+      ],
+      "comment": "寒い日のごほうびに。無料カスタムだけでぐっと濃厚。",
+      "source": "web",
+      "color": "#5C3B2E",
+      "flavor": "chocolate"
+    },
+    {
+      "id": "matcha-oat",
+      "title": "オーツで香ばし 抹茶ラテ",
+      "drink": "抹茶 ティー ラテ",
+      "hot": true,
+      "category": "ティー",
+      "tags": [
+        "定番",
+        "抹茶"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "ミルクをオーツミルクに変更",
+          "paid": true
+        },
+        {
+          "label": "ホイップクリーム追加",
+          "paid": true
+        }
+      ],
+      "comment": "オーツの香ばしさと抹茶の苦みが好相性。ホイップでデザート風に。",
+      "source": "web",
+      "color": "#6E9B4A",
+      "flavor": "matcha"
+    },
+    {
+      "id": "chai-soy-cinnamon",
+      "title": "豆乳シナモン チャイ",
+      "drink": "チャイ ティー ラテ",
+      "hot": true,
+      "category": "ティー",
+      "tags": [
+        "定番",
+        "スパイス",
+        "無料だけ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "ミルクを豆乳に変更",
+          "paid": false
+        },
+        {
+          "label": "シナモンパウダー追加",
+          "paid": false
+        }
+      ],
+      "comment": "豆乳でまろやか、シナモンでスパイス感アップ。どちらも無料。",
+      "source": "web",
+      "color": "#B88A5A",
+      "flavor": "tea"
+    },
+    {
+      "id": "hojicha-soy-vanilla",
+      "title": "バニラ香る ほうじ茶ラテ",
+      "drink": "ほうじ茶 ティー ラテ",
+      "hot": true,
+      "category": "ティー",
+      "tags": [
+        "定番",
+        "やさしい甘さ"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "ミルクを豆乳に変更",
+          "paid": false
+        },
+        {
+          "label": "バニラシロップ追加",
+          "paid": true
+        }
+      ],
+      "comment": "香ばしいほうじ茶にバニラの甘い香りがよく合います。",
+      "source": "web",
+      "color": "#9C6B45",
+      "flavor": "tea"
+    },
+    {
+      "id": "drip-vanilla-milk",
+      "title": "ほんのり甘い ドリップ",
+      "drink": "ドリップ コーヒー",
+      "hot": true,
+      "category": "コーヒー",
+      "tags": [
+        "定番",
+        "ドリップ・コールドブリュー"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "バニラシロップ追加",
+          "paid": true
+        },
+        {
+          "label": "ミルクを少し入れる",
+          "paid": false
+        }
+      ],
+      "comment": "ブラックが苦手な日に。少しの甘さとミルクで飲みやすく。",
+      "source": "web",
+      "color": "#3B2A20",
+      "flavor": "coffee"
+    },
+    {
+      "id": "cold-brew-milk",
+      "title": "まろやか コールドブリュー",
+      "drink": "コールド ブリュー コーヒー",
+      "hot": false,
+      "category": "コーヒー",
+      "tags": [
+        "定番",
+        "ドリップ・コールドブリュー",
+        "すっきり"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "氷少なめ",
+          "paid": false
+        },
+        {
+          "label": "ミルクを少し入れる",
+          "paid": false
+        }
+      ],
+      "comment": "氷控えめで薄まりにくく、ミルクでやわらかな口当たりに。",
+      "source": "web",
+      "color": "#2E1F18",
+      "flavor": "coffee"
+    },
+    {
+      "id": "americano-whitemocha",
+      "title": "ホワイトモカ アメリカーノ",
+      "drink": "カフェ アメリカーノ",
+      "hot": true,
+      "category": "コーヒー",
+      "tags": [
+        "定番",
+        "すっきり"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "ホワイトモカシロップ追加",
+          "paid": true
+        },
+        {
+          "label": "お湯少なめ",
+          "paid": false
+        }
+      ],
+      "comment": "ラテより軽く、ほんのり甘い。お湯を減らすとコーヒー感しっかり。",
+      "source": "web",
+      "color": "#4A3328",
+      "flavor": "coffee"
+    },
+    {
+      "id": "sample-post-almond-caramel",
+      "title": "アーモンドキャラメル アイスラテ",
+      "drink": "スターバックス ラテ（アイス）",
+      "hot": false,
+      "category": "ラテ",
+      "tags": [
+        "投稿",
+        "甘め"
+      ],
+      "isNew": false,
+      "customs": [
+        {
+          "label": "ミルクをアーモンドミルクに変更",
+          "paid": false
+        },
+        {
+          "label": "キャラメルシロップ追加",
+          "paid": true
+        }
+      ],
+      "comment": "投稿の見本です。本物の投稿が来たら入れ替えてください。",
+      "source": "user",
+      "author": "見本",
+      "color": "#C9A27E",
+      "flavor": "caramel"
+    }
+  ]
+}
