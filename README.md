@@ -15,6 +15,7 @@
   - `voice/` … VOICEVOXで作ったレジ読み上げ音声（女性：冥鳴ひまり／男性：玄野武宏）
 - `tools/update_csp_hash.py` … index.html を変えたあとに実行する（下を参照）
 - `tools/gen_voice.py` … customs.json を変えたあとに実行して、読み上げ音声を作る（下を参照）
+- `tools/build_pages.py`（＋`tools/cups.mjs`）… customs.json から検索・シェア用のページと画像を作る（下を参照）
 - `README.md` … この説明（公開フォルダには入れない）
 
 ## customs.json の項目
@@ -37,6 +38,20 @@
    - 音声がまだないカスタムは、端末の声で代わりに読む
 
 手元で音声を作るときは、VOICEVOXアプリを起動して `python3 tools/gen_voice.py site`（ffmpeg が必要：`brew install ffmpeg`）
+
+## 検索・シェア用のページ（自動で作られる）
+customs.json を GitHub に保存すると、音声と一緒に下のものも自動で作り直される（手元なら `python3 tools/build_pages.py site`）
+- `site/c/<id>/` … カスタムごとのページ（Googleに載る用。読み上げ文・音声・Xシェアボタンつき）
+- `site/list/…/` … 新作・期間限定・種類別・味別の一覧、`site/guide/` … 頼み方ガイド
+- `site/og/` … Xなどに貼ったときに出る画像（カップの絵＋注文文）
+- `site/sitemap.xml`・`site/robots.txt`・`site/p.css`
+- index.html の `<!--OG-->` と `<!--LINKS-->` の間も自動で書き換わる（手で直さない）
+- **id は英小文字・数字・ハイフンだけ**（ページのアドレスになる。一度公開したら変えない）
+- サイトのアドレスを変えたら `tools/build_pages.py` の `SITE_URL` と index.html の `SITE` を直す
+
+## この端末だけの記録（index.html）
+- お気に入り・飲んだ！（カップ図鑑）・「前回から追加」の印は、ブラウザの localStorage に保存（サーバーには送らない）
+- `/#c=<id>` で開くと、そのカスタムの詳細がすぐ開く（各ページの「アニメと声つきで開く」はこれ）
 
 ## ドリンクのアニメーション（barista.js）
 - 工程は customs.json の `hot`・フラペチーノか・`color`・`customs` の言葉から自動で決まる（氷／紅茶／抹茶／エスプレッソ → ミルク → ホイップ → ソース・チップ・パウダーなど）

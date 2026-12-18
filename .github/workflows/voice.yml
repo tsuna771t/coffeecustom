@@ -1,13 +1,18 @@
-# customs.json を GitHub に保存すると、足りない読み上げ音声を VOICEVOX で作って site/voice/ に追加する
-# 手動で動かすとき：GitHub の「Actions」→「読み上げ音声を作る」→「Run workflow」
-name: 読み上げ音声を作る
+# customs.json を GitHub に保存すると、
+#   1. 足りない読み上げ音声を VOICEVOX で作って site/voice/ に追加する
+#   2. カスタムごとのページ・一覧・シェア画像・sitemap を作り直す（tools/build_pages.py）
+# 手動で動かすとき：GitHub の「Actions」→「読み上げ音声とページを作る」→「Run workflow」
+name: 読み上げ音声とページを作る
 
 on:
   push:
     branches: [main]
     paths:
       - site/customs.json
+      - site/index.html
       - tools/gen_voice.py
+      - tools/build_pages.py
+      - tools/cups.mjs
   workflow_dispatch:
 
 permissions:
@@ -33,8 +38,14 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: ffmpeg を入れる
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: ffmpeg・画像の道具・日本語フォントを入れる
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg librsvg2-bin fonts-noto-cjk fonts-noto-cjk-extra
+          pip install -q pillow
 
       - name: VOICEVOX の部品をキャッシュから戻す
         id: cache
@@ -66,13 +77,17 @@ jobs:
             --dic ~/vv/open_jtalk_dic_utf_8-1.11 \
             --vvm ~/vv/vvms
 
-      - name: できた音声を GitHub に保存
+      - name: ページとシェア画像を作る
+        run: python tools/build_pages.py site
+
+      - name: できた音声とページを GitHub に保存
         run: |
           set -eu
-          git add site/voice
-          if git diff --cached --quiet; then echo "新しい音声はありませんでした"; exit 0; fi
+          git add site
+          if git diff --cached --quiet; then echo "変わったものはありませんでした"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "読み上げ音声を自動で追加"
+            commit -m "読み上げ音声とページを自動で更新"
+          git pull --rebase -q origin main
           git push
 
       - name: Cloudflare に入れる用の site を用意

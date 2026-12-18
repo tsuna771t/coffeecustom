@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>スタバ カスタム帳（非公式）</title>
 <meta name="description" content="スターバックスのおすすめカスタムを探して、レジで読み上げる文をそのまま表示・コピーできる非公式のファンサイト。">
+<!--OG-->
+<link rel="canonical" href="https://coffeecustom.tsuna-dayo.workers.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="スタバ カスタム帳（非公式）">
+<meta property="og:title" content="スタバ カスタム帳（非公式）｜レジで噛まない、声つきカスタム帳">
+<meta property="og:description" content="スタバのおすすめカスタムを探して、レジで読み上げる文を表示・AIの声で読み上げできる非公式のファンサイト。新作のカスタムも随時追加。">
+<meta property="og:url" content="https://coffeecustom.tsuna-dayo.workers.dev/">
+<meta property="og:image" content="https://coffeecustom.tsuna-dayo.workers.dev/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@Kanatsuna771">
+<!--/OG-->
 <meta name="theme-color" content="#2b1a12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -243,6 +257,29 @@ footer strong{color:var(--ink)}
 .selfnote{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--yel) 35%,var(--card));border-radius:16px;padding:12px 14px;font-size:15px;font-weight:700;margin:0}
 .selfnote svg{width:22px;height:22px;flex:none;margin-top:2px}
 .hint{font-size:13px;color:var(--sub);margin:0}
+.mine{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mbtn{min-height:50px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .3s var(--spring),background-color .2s,border-color .2s}
+.mbtn:active{transform:scale(.92)}
+.mbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#favBtn[aria-pressed=true]{background:#ffe0e6;border-color:var(--acc);color:var(--acc)}
+#favBtn[aria-pressed=true] svg{fill:var(--acc)}
+#drankBtn[aria-pressed=true]{background:#e3f4d6;border-color:#4f9a2a;color:#2f6a14}
+#drankBtn[aria-pressed=true] svg circle{fill:#4f9a2a;stroke:#4f9a2a}#drankBtn[aria-pressed=true] svg .ck{stroke:#fff}
+.mbtn.share{background:#000;border-color:#000;color:#fff}.mbtn.share svg{fill:currentColor;stroke:none}
+.mbtn.pop{animation:mpop .5s var(--spring)}
+@keyframes mpop{40%{transform:scale(1.15)}}
+.pagelink{margin:0;font-size:13px;text-align:center}.pagelink a{color:var(--sub)}
+.stampbar{background:var(--card);border-radius:20px;padding:12px 16px;margin:14px 0 4px;box-shadow:var(--shadow)}
+.stampbar[hidden]{display:none}
+.sb-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.sb-t b{font-family:var(--disp);font-weight:400}
+.sb-g{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 6px}
+.sb-g i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),#ff8a5c);transition:width .8s var(--out)}
+.stampbar p{margin:0;font-size:13px;color:var(--sub)}
+.mk{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px}
+.mk span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.mk svg{width:16px;height:16px}
+.fresh{position:absolute;top:34px;left:8px;font-size:10px;font-weight:800;background:var(--yel);color:var(--esp);border-radius:99px;padding:2px 8px}
+.sitelinks{margin:14px 0}.sitelinks a{color:var(--sub);margin-right:10px}.sitelinks .pl a{display:inline-block;margin:2px 10px 2px 0}.sitelinks ul{padding-left:1.2em;margin:6px 0}.sitelinks summary{cursor:pointer}
 .comment{font-size:14px;color:var(--sub);margin:0;line-height:1.6}
 .sh-actions{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
 .sh-actions button{flex:1;min-height:54px;border-radius:16px;border:0;font-weight:800;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .25s var(--spring)}
@@ -329,6 +366,7 @@ footer strong{color:var(--ink)}
 </div>
 
 <main class="wrap">
+  <div class="stampbar" id="stampBar" hidden><div class="sb-t"><b>カップ図鑑</b><span id="stampTxt"></span></div><div class="sb-g" aria-hidden="true"><i id="stampFill"></i></div><p id="stampMsg"></p></div>
   <div class="head"><h2 id="ttl">すべてのカスタム</h2><span id="count" aria-live="polite"></span></div>
   <div class="grid" id="list"><p class="empty">読み込み中…</p></div>
 </main>
@@ -345,6 +383,7 @@ footer strong{color:var(--ink)}
 <footer class="wrap">
   <p><strong>このサイトはファンが作った非公式サイトです。</strong>スターバックス コーヒー ジャパン株式会社および関連会社とは一切関係ありません。商品名は各社の商標です。イラストはすべてオリジナルです。</p>
   <p>読み上げ音声：VOICEVOX:冥鳴ひまり／VOICEVOX:玄野武宏</p>
+  <!--LINKS--><nav class="sitelinks" aria-label="ページ一覧"><p><a href="/guide/">スタバの頼み方ガイド</a>　<a href="/list/">カスタム一覧</a></p><p class="pl"><a href="/list/new/">新作</a><a href="/list/limited/">期間限定ドリンク</a><a href="/list/frappuccino/">フラペチーノ</a><a href="/list/latte/">ラテ</a><a href="/list/tea/">ティー</a><a href="/list/coffee/">コーヒー</a><a href="/list/free/">無料でできるカスタム</a><a href="/list/user/">投稿カスタム</a><a href="/list/taste-strawberry/">いちご系</a><a href="/list/taste-chocolate/">チョコ系</a><a href="/list/taste-matcha/">抹茶系</a><a href="/list/taste-caramel/">キャラメル系</a><a href="/list/taste-vanilla/">バニラ系</a><a href="/list/taste-coffee/">コーヒー系</a><a href="/list/taste-tea/">紅茶・ほうじ茶系</a><a href="/list/taste-whitemocha/">ホワイトモカ系</a></p><details><summary>すべてのカスタム（21件）</summary><ul><li><a href="/c/strawberry-rouge-frap/">ホイップ増しで ルージュをケーキ風に（ストロベリー ルージュ フラペチーノ）</a></li><li><a href="/c/matcha-tiramisu-frap/">ショット追加で 大人の抹茶ティラミス（抹茶 ティラミス フラペチーノ）</a></li><li><a href="/c/tiramisu-latte-shot/">ワンショット追加で ほろ苦ティラミスラテ（ティラミス ラテ）</a></li><li><a href="/c/joyful-strawberry-latte/">はちみつで丸く ジョイフル いちごティー（ジョイフルメドレー ストロベリー クリーミー ティー ラテ）</a></li><li><a href="/c/earlgrey-choco-frap/">チョコ二段がけ アールグレイ（アールグレイ チョコレート フラペチーノ）</a></li><li><a href="/c/royal-milk-tea-honey/">オーツ×はちみつ ロイヤルミルクティー（ロイヤル ミルク ティー）</a></li><li><a href="/c/vanilla-frap-coffee/">大人のバニラ フラペチーノ（バニラ クリーム フラペチーノ）</a></li><li><a href="/c/caramel-frap-sauce/">ソース増しで キャラメル フラペチーノ（キャラメル フラペチーノ）</a></li><li><a href="/c/matcha-frap-whitemocha/">ミルキー抹茶 フラペチーノ（抹茶 クリーム フラペチーノ）</a></li><li><a href="/c/dark-mocha-chip-more/">ザクザク増量 ダークモカチップ（ダーク モカ チップ フラペチーノ）</a></li><li><a href="/c/latte-oat-vanilla/">オーツで軽く バニララテ（スターバックス ラテ）</a></li><li><a href="/c/caramel-macchiato-double/">濃いめキャラメル マキアート（キャラメル マキアート）</a></li><li><a href="/c/white-mocha-light/">甘さひかえめ ホワイトモカ（ホワイト モカ）</a></li><li><a href="/c/caffe-mocha-rich/">チョコ濃厚 カフェモカ（カフェ モカ）</a></li><li><a href="/c/matcha-oat/">オーツで香ばし 抹茶ラテ（抹茶 ティー ラテ）</a></li><li><a href="/c/chai-soy-cinnamon/">豆乳シナモン チャイ（チャイ ティー ラテ）</a></li><li><a href="/c/hojicha-soy-vanilla/">バニラ香る ほうじ茶ラテ（ほうじ茶 ティー ラテ）</a></li><li><a href="/c/drip-vanilla-milk/">ほんのり甘い ドリップ（ドリップ コーヒー）</a></li><li><a href="/c/cold-brew-milk/">まろやか コールドブリュー（コールド ブリュー コーヒー）</a></li><li><a href="/c/americano-whitemocha/">ホワイトモカ アメリカーノ（カフェ アメリカーノ）</a></li><li><a href="/c/sample-post-almond-caramel/">アーモンドキャラメル アイスラテ（スターバックス ラテ）</a></li></ul></details></nav><!--/LINKS-->
   <p id="note"></p>
   <p id="upd"></p>
 </footer>
@@ -372,6 +411,12 @@ footer strong{color:var(--ink)}
       <p class="selfnote" id="selfNote" hidden></p>
       <p class="comment" id="shComment"></p>
       <p class="hint" id="shHint"></p>
+      <div class="mine" role="group" aria-label="この一杯を記録・シェア">
+        <button class="mbtn" id="favBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.3 3.6 8.4c1-3.3 5.3-4.3 8.4-1.1 3.1-3.2 7.4-2.2 8.4 1.1 1.1 3.9-1.9 7.6-8.4 12.1z"/></svg><span>お気に入り</span></button>
+        <button class="mbtn" id="drankBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path class="ck" d="M7.5 12.5l3 3 6-6.5"/></svg><span>飲んだ！</span></button>
+        <a class="mbtn share" id="shareBtn" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span>シェア</span></a>
+      </div>
+      <p class="pagelink"><a id="pageLink" href="/">このカスタムのページ</a></p>
     </div>
   </div>
   <div class="sh-actions">
@@ -576,8 +621,16 @@ function cupSVG(it,opt={}){
   return `<svg class="${cls}" viewBox="0 -12 120 182" role="img" aria-label="${esc(it.drink)}のイラスト">${o}</svg>`;
 }
 
+/* ================= MY RECORD（この端末だけに保存） ================= */
+const SITE='https://coffeecustom.tsuna-dayo.workers.dev';
+const store={get(k,d){try{const v=localStorage.getItem('cc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cc_'+k,JSON.stringify(v))}catch(e){}}};
+const favs=new Set(store.get('fav',[])),drank=new Set(store.get('drank',[]));
+const seenBefore=store.get('seen',null);let freshIds=new Set();
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 16 2.5 12.3 3.6 8.4c1-3.3 5.3-4.3 8.4-1.1 3.1-3.2 7.4-2.2 8.4 1.1 1.1 3.9-1.9 7.6-8.4 12.1z" fill="#d42a45"/></svg>';
+const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#4f9a2a"/><path d="M7.5 12.5l3 3 6-6.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 /* ================= STATE ================= */
-const FILTERS=['すべて','新作','期間限定','フラペチーノ','ラテ','ティー','コーヒー','無料だけ','投稿'];
+const FILTERS=['すべて','新作','期間限定','フラペチーノ','ラテ','ティー','コーヒー','無料だけ','投稿','お気に入り','飲んだ','まだ飲んでない'];
 const SIZES=['Short','Tall','Grande','Venti'];
 const SIZE_ML={Short:'240ml',Tall:'350ml',Grande:'470ml',Venti:'590ml'};
 const SIZE_SC={Short:.8,Tall:.9,Grande:1,Venti:1.1};
@@ -596,6 +649,9 @@ function passFilter(it,f){
   if(['フラペチーノ','ラテ','ティー','コーヒー'].includes(f))return it.category===f;
   if(f==='無料だけ')return !(it.customs||[]).some(c=>c.paid);
   if(f==='投稿')return it.source==='user';
+  if(f==='お気に入り')return favs.has(it.id);
+  if(f==='飲んだ')return drank.has(it.id);
+  if(f==='まだ飲んでない')return !drank.has(it.id);
   return true;
 }
 function match(it){
@@ -612,12 +668,39 @@ function buildCard(it){
   const tags=[it.source==='user'?`<span class="tag user">投稿${it.author?'・'+esc(it.author):''}</span>`:'',isLimited(it)?`<span class="tag lim">${isEnded(it)?'販売終了かも':'期間限定'+(untilTxt(it)?'・'+untilTxt(it):'')}</span>`:'',...(it.tags||[]).filter(t=>t!=='新作'&&t!=='投稿'&&t!=='期間限定').map(t=>`<span class="tag">${esc(t)}</span>`)].join('');
   const cs=(it.customs||[]).map(c=>{const [k,l]=feeOf(c);return `<li><span>${esc(c.label)}</span><span class="fee ${k}">${l}</span></li>`}).join('');
   const temp=frap?['ice','フラペ']:it.hot?['hot','HOT']:['ice','ICE'];
-  el.innerHTML=`<div class="cupbox"><span class="temp ${temp[0]}">${temp[1]}</span>${it.isNew?'<span class="newb">NEW</span>':isLimited(it)?'<span class="newb lim">限定</span>':''}${cupSVG(it)}</div>
+  el.innerHTML=`<div class="cupbox"><span class="temp ${temp[0]}">${temp[1]}</span>${it.isNew?'<span class="newb">NEW</span>':isLimited(it)?'<span class="newb lim">限定</span>':''}${freshIds.has(it.id)?'<span class="fresh">前回から追加</span>':''}<span class="mk"></span>${cupSVG(it)}</div>
   <div class="cbody"><h3>${esc(it.title)}</h3><div class="drink">${esc(it.drink)}${it.hot&&!frap?'（ホット）':''}</div>${tags?`<div class="tags">${tags}</div>`:''}<ul class="cl">${cs}</ul>${it.comment?`<p class="cm">${esc(it.comment)}</p>`:''}<button class="say" type="button">レジで読み上げる<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
   el.querySelector('.say').setAttribute('aria-label',`${it.title}：レジで読み上げる文を見る`);
+  markCard(el,it.id);
   io&&io.observe(el);
   return el;
 }
+
+function markCard(el,id){const m=el.querySelector('.mk');if(m)m.innerHTML=(favs.has(id)?`<span title="お気に入り">${HEART}</span>`:'')+(drank.has(id)?`<span title="飲んだ">${CHECK}</span>`:'')}
+function chipCounts(){for(const b of $('chips').children){const n=items.filter(it=>passFilter(it,b.dataset.f)).length;b.querySelector('i').textContent=n}}
+function stamps(){
+  const n=items.filter(it=>drank.has(it.id)).length,N=items.length;
+  $('stampBar').hidden=!N;$('stampTxt').textContent=`${n} / ${N} 杯`;
+  $('stampFill').style.width=(N?n/N*100:0)+'%';
+  $('stampMsg').textContent=!n?'飲んだカップに「飲んだ！」を押すと、ここが埋まっていきます（この端末だけに保存）':n===N?'コンプリート！ 全部飲みました':`あと${N-n}杯でコンプリート`;
+}
+function shareHref(it){const t=`${it.title}（${drinkName(it)}）\nレジで読む文つき・声で読み上げもできる`;return `https://x.com/intent/post?text=${encodeURIComponent(t)}&url=${encodeURIComponent(SITE+'/c/'+it.id+'/')}&hashtags=${encodeURIComponent('スタバカスタム')}`}
+function syncMine(){
+  if(!cur)return;
+  $('favBtn').setAttribute('aria-pressed',favs.has(cur.id));$('favBtn').querySelector('span').textContent='お気に入り';
+  $('drankBtn').setAttribute('aria-pressed',drank.has(cur.id));$('drankBtn').querySelector('span').textContent=drank.has(cur.id)?'飲んだ':'飲んだ！';
+  $('shareBtn').href=shareHref(cur);$('pageLink').href='/c/'+cur.id+'/';
+}
+function toggleMine(set,key,btn){
+  if(!cur)return;const id=cur.id,on=!set.has(id);on?set.add(id):set.delete(id);store.set(key,[...set]);
+  syncMine();btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+  if(on){buzz([10,30,10]);confetti(btn,key==='drank'?30:16)}
+  const c=cards.get(id);if(c)markCard(c,id);
+  chipCounts();stamps();
+  if(key==='drank'&&on&&items.length&&items.every(it=>drank.has(it.id)))setTimeout(()=>confetti($('drankBtn'),60),300);
+}
+$('favBtn').addEventListener('click',e=>toggleMine(favs,'fav',e.currentTarget));
+$('drankBtn').addEventListener('click',e=>toggleMine(drank,'drank',e.currentTarget));
 
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle('vis',e.isIntersecting);e.target.querySelector('.cup')?.classList.toggle('on',e.isIntersecting)}),{rootMargin:'60px'}):null;
 
@@ -698,7 +781,8 @@ function openSheet(it,fromEl,focusBack){
   const bc=$('bigcup');
   bc.innerHTML=cupSVG(it,{on:true,steps:true});
   window.BaristaShow&&window.BaristaShow.setItem(it,model(it));
-  setSize(size,false);
+  setSize(size,false);syncMine();
+  if(location.hash!=='#c='+it.id)try{history.replaceState(null,'','#c='+it.id)}catch(e){}
   $('shScroll').scrollTop=0;
   scrim.hidden=false;sheet.hidden=false;sheet.classList.remove('ready');lockScroll(true);
   requestAnimationFrame(()=>scrim.classList.add('on'));
@@ -723,6 +807,7 @@ function runSteps(){
 function closeSheet(){
   if(sheet.hidden)return;
   stopVoice();$('vNote').hidden=true;
+  if(/^#c=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   stepTimers.forEach(clearTimeout);
   sheet.classList.remove('ready');scrim.classList.remove('on');
   const done=()=>{sheet.hidden=true;scrim.hidden=true;lockScroll(false);if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})};
@@ -922,20 +1007,30 @@ heroIO&&heroIO.observe($('hero'));
 const heroPause='IntersectionObserver' in window?new IntersectionObserver(([e])=>{scene.style.visibility=e.isIntersecting?'':'hidden';$('hero').classList.toggle('off',!e.isIntersecting)}):null;
 heroPause&&heroPause.observe($('hero'));
 
+function openFromHash(){
+  const m=location.hash.match(/^#c=([a-z0-9-]+)$/);if(!m)return;
+  const it=items.find(x=>x.id===m[1]);if(!it||(cur===it&&!sheet.hidden))return;
+  if(!sheet.hidden)closeSheet();
+  const card=cards.get(it.id);setTimeout(()=>openSheet(it,null,card&&card.querySelector('.say')),RM?0:350);
+}
+
 /* ================= LOAD ================= */
 fetch('customs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
   data=d&&typeof d==='object'?d:{};
   items=(Array.isArray(data.items)?data.items:[]).filter(it=>it&&typeof it==='object').map((it,i)=>({...it,id:String(it.id||'item-'+i),customs:Array.isArray(it.customs)?it.customs.filter(c=>c&&typeof c==='object'):[],tags:Array.isArray(it.tags)?it.tags:[]}));
   items.forEach(it=>it._hay=hay(it));
+  if(Array.isArray(seenBefore)){const s=new Set(seenBefore);freshIds=new Set(items.filter(it=>!s.has(it.id)).map(it=>it.id))}
+  store.set('seen',items.map(it=>it.id));
   items.sort((a,b)=>(isEnded(a)-isEnded(b))||(b.isNew-a.isNew)||String(b.since||'').localeCompare(String(a.since||'')));
   // counts on chips
-  for(const b of $('chips').children){const n=items.filter(it=>passFilter(it,b.dataset.f)).length;b.querySelector('i').textContent=n}
+  chipCounts();stamps();
   $('note').textContent=data.note||'';
   $('upd').textContent=data.updated?'最終更新：'+data.updated:'';
   $('updMini').textContent=data.updated?'更新 '+data.updated:'';
   const url=typeof data.formUrl==='string'&&/^https:\/\//i.test(data.formUrl.trim())?data.formUrl.trim():'';
   $('postBtn').innerHTML=url?`<a class="pbtn press" href="${esc(url)}" target="_blank" rel="noopener noreferrer">投稿フォームを開く<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`:'<span class="pbtn off">投稿フォームは準備中です</span>';
   render(true);heroCups();paint();
+  openFromHash();addEventListener('hashchange',openFromHash);
 }).catch(()=>{$('list').innerHTML='<p class="empty">データを読み込めませんでした。時間をおいて再読み込みしてください。</p>'});
 })();
 </script>

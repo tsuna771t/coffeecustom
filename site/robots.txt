@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coffeecustom.tsuna-dayo.workers.dev/sitemap.xml
