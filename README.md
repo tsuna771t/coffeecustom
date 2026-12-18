@@ -15,6 +15,7 @@
   - `voice/` … VOICEVOXで作ったレジ読み上げ音声（女性：冥鳴ひまり／男性：玄野武宏）
 - `tools/update_csp_hash.py` … index.html を変えたあとに実行する（下を参照）
 - `tools/gen_voice.py` … customs.json を変えたあとに実行して、読み上げ音声を作る（下を参照）
+- `worker/index.js`・`worker/schema.sql`・`wrangler.jsonc` … 人気ランキング用の小さなサーバーと公開の設定（下を参照）
 - `tools/build_pages.py`（＋`tools/cups.mjs`）… customs.json から検索・シェア用のページと画像を作る（下を参照）
 - `README.md` … この説明（公開フォルダには入れない）
 
@@ -48,6 +49,24 @@ customs.json を GitHub に保存すると、音声と一緒に下のものも�
 - index.html の `<!--OG-->` と `<!--LINKS-->` の間も自動で書き換わる（手で直さない）
 - **id は英小文字・数字・ハイフンだけ**（ページのアドレスになる。一度公開したら変えない）
 - サイトのアドレスを変えたら `tools/build_pages.py` の `SITE_URL` と index.html の `SITE` を直す
+
+## じぶんでつくる（カスタム自作ツール、index.html）
+- トップの「じぶんでつくる」→ ドリンク・ホット/アイス・カスタムを選ぶと、カップの絵と読み上げ文がその場でできる
+- 選べるドリンクは index.html の `BASE`（定番）＋ customs.json の新作・期間限定。カスタムは `OPTS`
+- 作ったカスタムは `/#make=…` のURLでシェアできる（保存はしない。URLの中身はドリンク名とカスタム名だけで、知らない言葉は無視する）
+- 読み上げ文はレジで言いやすい順（ミルク→シロップ→ショット→ソース→ホイップ→氷）に自動で並ぶ
+
+## 人気ランキング（worker/、Cloudflare D1）
+- お気に入り・飲んだ！が押されると `/api/vote` に数が送られ、`/api/rank` の上位がトップの「みんなの人気」に出る（3件たまるまでは非表示）
+- 同じ人が同じ日に何度押しても1回だけ数える。IPアドレスはそのまま保存せず、日付と混ぜて変換したものを2日で消す
+- データベースは Cloudflare D1（無料枠）。表は `worker/schema.sql`
+- ランキングは Worker で動くので、**この仕組みを入れたあとは GitHub Actions から公開する**（Cloudflare に site を手で入れると /api が動かない）
+
+## 自動公開（GitHub Actions）
+- GitHub の Settings → Secrets and variables → Actions に `CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を入れると、保存するたびに 音声 → ページ → 公開 まで自動で進む
+- APIトークンの権限：アカウント「Workers スクリプト：編集」「D1：編集」（テンプレート「Cloudflare Workers を編集する」＋D1編集）
+- 初回は D1 データベース `coffeecustom` を自動で作る
+- Secrets がないときは公開だけスキップする
 
 ## この端末だけの記録（index.html）
 - お気に入り・飲んだ！（カップ図鑑）・「前回から追加」の印は、ブラウザの localStorage に保存（サーバーには送らない）

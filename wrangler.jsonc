@@ -1,0 +1,21 @@
+// Cloudflare に公開するための設定（GitHub Actions の deploy が使う）
+// name は今のサイトのアドレス coffeecustom.tsuna-dayo.workers.dev の「coffeecustom」と同じにする
+{
+  "name": "coffeecustom",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "coffeecustom",
+      // 公開のときに GitHub Actions が本物のIDに置き換える（ここには書かない）
+      "database_id": "__D1_ID__"
+    }
+  ],
+  "observability": { "enabled": true }
+}

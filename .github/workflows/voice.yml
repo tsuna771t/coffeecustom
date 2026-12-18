@@ -1,18 +1,19 @@
 # customs.json を GitHub に保存すると、
 #   1. 足りない読み上げ音声を VOICEVOX で作って site/voice/ に追加する
 #   2. カスタムごとのページ・一覧・シェア画像・sitemap を作り直す（tools/build_pages.py）
-# 手動で動かすとき：GitHub の「Actions」→「読み上げ音声とページを作る」→「Run workflow」
-name: 読み上げ音声とページを作る
+#   3. Cloudflare に公開する（リポジトリの Secrets に CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID があるときだけ）
+# 手動で動かすとき：GitHub の「Actions」→「保存したら自動で公開」→「Run workflow」
+name: 保存したら自動で公開
 
 on:
   push:
     branches: [main]
     paths:
-      - site/customs.json
-      - site/index.html
-      - tools/gen_voice.py
-      - tools/build_pages.py
-      - tools/cups.mjs
+      - site/**
+      - tools/**
+      - worker/**
+      - wrangler.jsonc
+      - .github/workflows/voice.yml
   workflow_dispatch:
 
 permissions:
@@ -98,3 +99,24 @@ jobs:
             site
             !site/.DS_Store
           retention-days: 30
+
+      # ---- ここから Cloudflare への公開（Secrets がないときは何もしない） ----
+      - name: Cloudflare に公開
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -eu
+          if [ -z "${CLOUDFLARE_API_TOKEN}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID}" ]; then
+            echo "Secrets がないので公開はスキップ（Cloudflare には site を手で入れてください）"; exit 0
+          fi
+          W="npx --yes wrangler@4"
+          # ランキング用のデータベース（D1）がなければ作る
+          find_id() { $W d1 list --json | python3 -c "import sys,json;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='coffeecustom'),''))"; }
+          ID=$(find_id)
+          if [ -z "$ID" ]; then $W d1 create coffeecustom; ID=$(find_id); fi
+          sed -i "s/__D1_ID__/$ID/" wrangler.jsonc
+          $W d1 execute coffeecustom --remote --yes --file worker/schema.sql
+          $W deploy
+

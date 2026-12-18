@@ -69,6 +69,65 @@ button{cursor:pointer}
 .cta:active{transform:translateY(4px) scale(.97);box-shadow:0 2px 0 #c9a21e}
 .cta svg{width:30px;height:30px;flex:none}
 .cta .dice{animation:wig 3.4s ease-in-out infinite}
+.cta2{background:var(--cream);box-shadow:0 6px 0 #cdb7a3,0 14px 30px -10px rgba(0,0,0,.6);margin-left:8px}
+.cta2:active{box-shadow:0 2px 0 #cdb7a3}
+@media (max-width:420px){.cta{font-size:16px;padding:0 18px 0 14px}.cta2{margin:12px 0 0}}
+.maker{position:fixed;inset:0;z-index:41;display:grid;place-items:end center}
+.maker[hidden]{display:none}
+@media (min-width:700px){.maker{place-items:center;padding:16px}}
+.mkbox{width:min(100%,560px);max-height:94dvh;display:flex;flex-direction:column;background:var(--bg);border-radius:30px 30px 0 0;box-shadow:0 30px 80px -20px rgba(0,0,0,.7);overflow:hidden}
+@media (min-width:700px){.mkbox{border-radius:30px}}
+.mk-top{display:flex;justify-content:space-between;align-items:center;padding:12px 12px 8px 20px;background:var(--esp);color:var(--cream)}
+.mk-top h2{margin:0;font-family:var(--disp);font-weight:400;font-size:22px}
+.mk-top .iconbtn{color:var(--cream);background:rgba(255,255,255,.16);border:0}
+.mk-scroll{overflow:auto;padding:0 16px 16px;overscroll-behavior:contain}
+.mk-prev{position:sticky;top:0;z-index:1;display:flex;justify-content:center;padding:10px 0 2px;margin:0 -16px;background:var(--bg);box-shadow:0 8px 10px -8px rgba(43,26,18,.18)}
+.mk-prev svg{width:84px;height:auto;overflow:visible}
+.mk-prev.pop svg{animation:mkpop .5s var(--spring)}
+@keyframes mkpop{0%{transform:scale(.88)}60%{transform:scale(1.06)}}
+.mk-name{text-align:center;font-weight:800;margin:0 0 6px;min-height:1.6em}
+.mk-q{display:flex;align-items:center;gap:8px;font-size:16px;margin:16px 0 8px}
+.mk-q b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;font-size:14px}
+.mk-q small{color:var(--sub);font-weight:700}
+.mk-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.mk-tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:14px}
+.mk-tabs button[aria-pressed=true]{background:var(--esp);border-color:var(--esp);color:var(--cream)}
+.mk-opts{display:flex;flex-wrap:wrap;gap:8px}
+.mk-opts.two button{flex:1}
+.mk-opts button,.mk-c button{min-height:44px;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px;text-align:left;display:inline-flex;align-items:center;gap:8px;transition:transform .25s var(--spring),background-color .15s,border-color .15s}
+.mk-opts button:active,.mk-c button:active{transform:scale(.94)}
+.mk-opts button[aria-pressed=true],.mk-c button[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.mk-opts button:disabled{opacity:.35}
+.mk-opts .nw{font-size:10px;font-weight:800;color:#fff;background:var(--acc);border-radius:99px;padding:1px 6px}
+.mk-c{margin:0 0 12px}
+.mk-c p{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--sub)}
+.mk-c div{display:flex;flex-wrap:wrap;gap:6px}
+.mk-c .fee{font-size:10px}
+.mk-tip{font-size:13px;color:var(--sub);margin:4px 0 0;min-height:1.4em}
+.mk-foot{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.mk-foot button{min-height:54px;border-radius:16px;border:0;font-weight:800;font-size:16px;transition:transform .25s var(--spring)}
+.mk-foot button:active{transform:scale(.94)}
+#mkReset{flex:1;background:var(--card);border:2px solid var(--line)}
+#mkGo{flex:2.2;background:var(--acc);color:#fff}
+#mkGo:disabled{opacity:.4}
+.mine.only-share #favBtn,.mine.only-share #drankBtn{display:none}
+.mine.only-share{grid-template-columns:1fr}
+.pagelink[hidden]{display:none}
+.rank{margin:16px 0 6px}
+.rank[hidden]{display:none}
+.rk-h{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.rk-h h2{margin:0;font-family:var(--disp);font-weight:400;font-size:20px}
+.rk-h small{color:var(--sub);font-size:12px}
+.rk-list{list-style:none;margin:0 -16px;padding:4px 16px 10px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rk-list li{flex:none;width:136px;scroll-snap-align:start}
+.rk-list button{width:100%;border:0;padding:0;border-radius:20px;background:var(--card);box-shadow:var(--shadow);overflow:hidden;text-align:left;transition:transform .3s var(--spring)}
+.rk-list button:active{transform:scale(.95)}
+.rk-cup{position:relative;display:flex;justify-content:center;background:var(--tint);padding:10px 0 4px}
+.rk-cup svg{width:70px;height:auto}
+.rk-no{position:absolute;top:6px;left:8px;font-family:var(--disp);font-size:20px;color:var(--esp)}
+.rk-list li:nth-child(1) .rk-no{color:#c79a00}.rk-list li:nth-child(2) .rk-no{color:#8a8f99}.rk-list li:nth-child(3) .rk-no{color:#a8642f}
+.rk-t{display:block;padding:8px 10px 2px;font-weight:800;font-size:13px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rk-n{display:block;padding:0 10px 10px;font-size:12px;color:var(--sub);font-weight:700}
 @keyframes wig{0%,78%,100%{transform:none}82%{transform:rotate(-18deg) scale(1.1)}88%{transform:rotate(14deg) scale(1.1)}94%{transform:rotate(-6deg)}}
 .scene{position:absolute;inset:0;z-index:1;pointer-events:none;--cupline:#f3e2d4;--steam:#bfa79a}
 .px{position:absolute;will-change:transform}
@@ -351,6 +410,7 @@ footer strong{color:var(--ink)}
     <h1 class="title" aria-label="スタバ カスタム帳（非公式）"><span class="l" data-split>スタバ</span><span class="l l2"><span data-split>カスタム帳</span><span class="badge" aria-hidden="true">非公式</span></span></h1>
     <p class="lead">新作に合わせて増えていく、おすすめカスタム集。カップをタップすると、レジでそのまま読める注文文が出てきます。</p>
     <button class="cta" id="gachaBtn" type="button"><svg class="dice" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="#fff" stroke="#2b1a12" stroke-width="2.5"/><circle cx="10" cy="10" r="2.6" fill="#d42a45"/><circle cx="16" cy="16" r="2.6" fill="#2b1a12"/><circle cx="22" cy="22" r="2.6" fill="#d42a45"/></svg>今日の一杯ガチャ</button>
+    <button class="cta cta2" id="makeBtn" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 11h16l-2 17H10z" fill="#fff" stroke="#2b1a12" stroke-width="2.4" stroke-linejoin="round"/><path d="M6 8h20v3H6z" fill="#fff" stroke="#2b1a12" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 15v8M12 19h8" stroke="#d42a45" stroke-width="2.8" stroke-linecap="round"/></svg>じぶんでつくる</button>
   </div>
   <svg class="wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 C 120 6 240 6 360 26 S 600 48 720 28 S 960 4 1080 24 S 1320 46 1440 22 V48 H0Z"/></svg>
 </header>
@@ -366,6 +426,7 @@ footer strong{color:var(--ink)}
 </div>
 
 <main class="wrap">
+  <section class="rank" id="rank" aria-labelledby="rankTtl" hidden><div class="rk-h"><h2 id="rankTtl">みんなの人気</h2><small>お気に入り・飲んだ！の数</small></div><ol class="rk-list" id="rankList"></ol></section>
   <div class="stampbar" id="stampBar" hidden><div class="sb-t"><b>カップ図鑑</b><span id="stampTxt"></span></div><div class="sb-g" aria-hidden="true"><i id="stampFill"></i></div><p id="stampMsg"></p></div>
   <div class="head"><h2 id="ttl">すべてのカスタム</h2><span id="count" aria-live="polite"></span></div>
   <div class="grid" id="list"><p class="empty">読み込み中…</p></div>
@@ -422,6 +483,25 @@ footer strong{color:var(--ink)}
   <div class="sh-actions">
     <button id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span id="copyLbl">文をコピー</span></button>
     <button id="shClose2" type="button">閉じる</button>
+  </div>
+</div>
+
+<div class="maker" id="maker" role="dialog" aria-modal="true" aria-labelledby="mkTtl" hidden>
+  <div class="mkbox">
+    <div class="mk-top"><h2 id="mkTtl">じぶんでつくる</h2><button class="iconbtn" id="mkClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="mk-scroll">
+      <div class="mk-prev" id="mkPrev" aria-hidden="true"></div>
+      <p class="mk-name" id="mkName" aria-live="polite"></p>
+      <h3 class="mk-q"><b>1</b>ドリンクをえらぶ</h3>
+      <div class="mk-tabs" id="mkTabs" role="group" aria-label="種類"></div>
+      <div class="mk-opts" id="mkDrinks" role="group" aria-label="ドリンク"></div>
+      <h3 class="mk-q"><b>2</b>ホット・アイス</h3>
+      <div class="mk-opts two" id="mkTemp" role="group" aria-label="ホットかアイスか"></div>
+      <h3 class="mk-q"><b>3</b>カスタムをえらぶ<small>いくつでも</small></h3>
+      <div id="mkCustoms"></div>
+      <p class="mk-tip" id="mkTip"></p>
+    </div>
+    <div class="mk-foot"><button id="mkReset" type="button">リセット</button><button id="mkGo" type="button">読み上げ文をつくる</button></div>
   </div>
 </div>
 
@@ -687,15 +767,33 @@ function stamps(){
 function shareHref(it){const t=`${it.title}（${drinkName(it)}）\nレジで読む文つき・声で読み上げもできる`;return `https://x.com/intent/post?text=${encodeURIComponent(t)}&url=${encodeURIComponent(SITE+'/c/'+it.id+'/')}&hashtags=${encodeURIComponent('スタバカスタム')}`}
 function syncMine(){
   if(!cur)return;
+  const own=!!cur._mine;
+  document.querySelector('.mine').classList.toggle('only-share',own);$('pageLink').parentElement.hidden=own;
+  if(own){$('shareBtn').href=makeShareHref(cur);return}
   $('favBtn').setAttribute('aria-pressed',favs.has(cur.id));$('favBtn').querySelector('span').textContent='お気に入り';
   $('drankBtn').setAttribute('aria-pressed',drank.has(cur.id));$('drankBtn').querySelector('span').textContent=drank.has(cur.id)?'飲んだ':'飲んだ！';
   $('shareBtn').href=shareHref(cur);$('pageLink').href='/c/'+cur.id+'/';
 }
+/* 人気ランキング（サーバーがあるときだけ出る） */
+let rankData=[];
+function voteSend(id,kind,on){try{fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,kind,on}),keepalive:true}).catch(()=>{})}catch(e){}}
+function loadRank(){
+  fetch('/api/rank').then(r=>r.ok&&/json/.test(r.headers.get('content-type')||'')?r.json():null).then(d=>{
+    if(!d||!Array.isArray(d.items))return;
+    rankData=d.items.filter(x=>items.some(it=>it.id===x.id)).slice(0,10);
+    if(rankData.length<3){$('rank').hidden=true;return}
+    $('rankList').innerHTML=rankData.map((x,i)=>{const it=items.find(t=>t.id===x.id);return `<li><button type="button" data-id="${esc(it.id)}"><span class="rk-cup" style="--tint:${palette(it).t}"><span class="rk-no">${i+1}</span>${cupSVG(it,{on:i<3})}</span><span class="rk-t">${esc(it.title)}</span><span class="rk-n">♡ ${x.fav}　✓ ${x.drank}</span></button></li>`}).join('');
+    $('rank').hidden=false;
+  }).catch(()=>{});
+}
+$('rankList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=items.find(x=>x.id===b.dataset.id);if(it){buzz(8);openSheet(it,b,b)}});
+
 function toggleMine(set,key,btn){
   if(!cur)return;const id=cur.id,on=!set.has(id);on?set.add(id):set.delete(id);store.set(key,[...set]);
   syncMine();btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
   if(on){buzz([10,30,10]);confetti(btn,key==='drank'?30:16)}
   const c=cards.get(id);if(c)markCard(c,id);
+  voteSend(id,key,on);
   chipCounts();stamps();
   if(key==='drank'&&on&&items.length&&items.every(it=>drank.has(it.id)))setTimeout(()=>confetti($('drankBtn'),60),300);
 }
@@ -782,7 +880,7 @@ function openSheet(it,fromEl,focusBack){
   bc.innerHTML=cupSVG(it,{on:true,steps:true});
   window.BaristaShow&&window.BaristaShow.setItem(it,model(it));
   setSize(size,false);syncMine();
-  if(location.hash!=='#c='+it.id)try{history.replaceState(null,'','#c='+it.id)}catch(e){}
+  {const hs=it._mine?'#make='+it._enc:'#c='+it.id;if(location.hash!==hs)try{history.replaceState(null,'',hs)}catch(e){}}
   $('shScroll').scrollTop=0;
   scrim.hidden=false;sheet.hidden=false;sheet.classList.remove('ready');lockScroll(true);
   requestAnimationFrame(()=>scrim.classList.add('on'));
@@ -807,7 +905,7 @@ function runSteps(){
 function closeSheet(){
   if(sheet.hidden)return;
   stopVoice();$('vNote').hidden=true;
-  if(/^#c=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  if(/^#(c|make)=/.test(location.hash))try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   stepTimers.forEach(clearTimeout);
   sheet.classList.remove('ready');scrim.classList.remove('on');
   const done=()=>{sheet.hidden=true;scrim.hidden=true;lockScroll(false);if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})};
@@ -820,7 +918,7 @@ function closeSheet(){
 }
 $('shClose').addEventListener('click',closeSheet);
 $('shClose2').addEventListener('click',closeSheet);
-scrim.addEventListener('click',()=>{closeSheet();closeGacha()});
+scrim.addEventListener('click',()=>{closeSheet();closeGacha();closeMaker()});
 
 /* copy */
 async function copyText(t){
@@ -928,9 +1026,9 @@ function sparkAt(el,n){if(!el||RM)return;confetti(el,n)}
 
 /* focus trap + esc */
 document.addEventListener('keydown',e=>{
-  const open=!sheet.hidden?sheet:!$('gacha').hidden?$('gacha'):null;
+  const open=!sheet.hidden?sheet:!$('gacha').hidden?$('gacha'):!$('maker').hidden?$('maker'):null;
   if(!open)return;
-  if(e.key==='Escape'){e.preventDefault();open===sheet?closeSheet():closeGacha();return}
+  if(e.key==='Escape'){e.preventDefault();open===sheet?closeSheet():open===$('maker')?closeMaker():closeGacha();return}
   if(e.key==='Tab'){const f=[...open.querySelectorAll('button:not([disabled]),a[href],input')].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
     if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}else if(!open.contains(document.activeElement)){e.preventDefault();a.focus()}}
 });
@@ -973,6 +1071,92 @@ $('fab').addEventListener('click',()=>{buzz(10);openGacha()});
 $('gAgain').addEventListener('click',()=>{buzz(8);spin()});
 $('gClose').addEventListener('click',()=>closeGacha());
 
+/* ================= じぶんでつくる ================= */
+// temp: frap=フラペチーノ / both=ホット・アイス両方 / hot=ホットのみ / ice=アイスのみ
+const BASE=[
+ ['フラペチーノ','バニラ クリーム フラペチーノ','frap'],['フラペチーノ','キャラメル フラペチーノ','frap'],['フラペチーノ','ダーク モカ チップ フラペチーノ','frap'],['フラペチーノ','抹茶 クリーム フラペチーノ','frap'],['フラペチーノ','コーヒー フラペチーノ','frap'],['フラペチーノ','ジャバ チップ フラペチーノ','frap'],['フラペチーノ','マンゴー パッション ティー フラペチーノ','frap'],
+ ['ラテ','スターバックス ラテ','both'],['ラテ','キャラメル マキアート','both'],['ラテ','ホワイト モカ','both'],['ラテ','カフェ モカ','both'],['ラテ','カプチーノ','both'],
+ ['ティー','抹茶 ティー ラテ','both'],['ティー','チャイ ティー ラテ','both'],['ティー','ほうじ茶 ティー ラテ','both'],['ティー','イングリッシュ ブレックファスト ティー ラテ','both'],
+ ['コーヒー','ドリップ コーヒー','hot'],['コーヒー','アイス コーヒー','ice'],['コーヒー','コールド ブリュー コーヒー','ice'],['コーヒー','カフェ アメリカーノ','both'],['コーヒー','カフェ ミスト','hot']
+];
+// g: 同じグループからは1つだけ / only: そのときだけ出す
+const OPTS=[
+ {sec:'ミルク',g:'milk',only:d=>d.cat!=='コーヒー'||/ミスト|ラテ/.test(d.name),list:[['ミルクを豆乳に変更',0],['ミルクを無脂肪乳に変更',0],['ミルクをオーツミルクに変更',1],['ミルクをアーモンドミルクに変更',1]]},
+ {sec:'シロップ',list:[['バニラシロップ追加',1],['キャラメルシロップ追加',1],['ヘーゼルナッツシロップ追加',1],['ホワイトモカシロップ追加',1],['シロップ少なめ',0]]},
+ {sec:'トッピング・コーヒー',list:[['エスプレッソショット追加',1],['チョコレートチップ追加',1]]},
+ {sec:'ソース（無料）',list:[['チョコレートソース追加',0],['キャラメルソース追加',0]]},
+ {sec:'ホイップ',g:'whip',only:d=>d.temp==='frap'||/モカ|ホワイト/.test(d.name),list:[['ホイップクリーム多め',0],['ホイップクリーム少なめ',0],['ホイップクリームなし',0]]},
+ {sec:'ホイップ',g:'whip',only:d=>!(d.temp==='frap'||/モカ|ホワイト/.test(d.name)),list:[['ホイップクリーム追加',1]]},
+ {sec:'氷',g:'ice',only:(d,hot)=>!hot&&d.temp!=='frap',list:[['氷少なめ',0],['氷多め',0],['氷なし',0]]},
+ {sec:'受け取ったあと自分で（無料）',self:true,list:[['セルフのシナモンパウダー',0],['セルフのココアパウダー',0],['セルフのはちみつ',0]]}
+];
+const ALL_OPT=new Map();let OI=0;OPTS.forEach(o=>o.list.forEach(([l,p])=>ALL_OPT.set(l,{paid:!!p,self:!!o.self,g:o.g,i:OI++})));
+const byOrder=(a,b)=>ALL_OPT.get(a).i-ALL_OPT.get(b).i; // レジで言いやすい順（ミルク→シロップ→ショット→ソース→ホイップ→氷）
+let DRINKS=[],mkState={d:'',h:false,c:[]},mkTab='フラペチーノ',mkFocus=null;
+function buildDrinks(){
+  const seen=new Set(),list=[];
+  items.filter(it=>(it.isNew||isLimited(it))&&!isEnded(it)).forEach(it=>{const n=drinkName(it);if(seen.has(n))return;seen.add(n);list.push({name:n,cat:it.category||'ラテ',temp:isFrap(it)?'frap':it.hot?'hot':'ice',isNew:true})});
+  BASE.forEach(([cat,name,temp])=>{if(!seen.has(name)){seen.add(name);list.push({name,cat,temp})}});
+  DRINKS=list;
+}
+const drinkOf=n=>DRINKS.find(d=>d.name===n);
+const optVisible=(o,d,hot)=>!o.only||(d&&o.only(d,hot));
+function freeChange(d,l){return d&&d.name==='スターバックス ラテ'&&/オーツ|アーモンド/.test(l)}
+function mineItem(){
+  const d=drinkOf(mkState.d);
+  const customs=[...mkState.c].sort(byOrder).map(l=>{const o=ALL_OPT.get(l);return {label:l,paid:o.paid&&!freeChange(d,l),self:o.self}});
+  return {id:'mine',_mine:true,_enc:encodeMake(mkState),title:'じぶんカスタム',drink:mkState.d,hot:d&&d.temp!=='frap'?mkState.h:false,category:d?d.cat:'',customs,tags:[],comment:'',sizes:d&&d.isNew?['Tall']:undefined};
+}
+function encodeMake(st){const j=JSON.stringify({d:st.d,h:st.h?1:0,c:st.c});const b=new TextEncoder().encode(j);let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decodeMake(t){
+  try{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));const j=JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))));
+    if(!DRINKS.length)buildDrinks();const d=drinkOf(j.d);if(!d)return null;
+    const c=(Array.isArray(j.c)?j.c:[]).filter(l=>ALL_OPT.has(l)).slice(0,10);
+    return {d:d.name,h:d.temp==='hot'?true:d.temp==='both'?!!j.h:false,c}}catch(e){return null}
+}
+function makeShareHref(it){const n=it.customs.length;const t=`じぶんで作ったスタバカスタム：${drinkName(it)}${n?'＋カスタム'+n+'個':''}\nレジで読む文つき・声で読み上げもできる`;return `https://x.com/intent/post?text=${encodeURIComponent(t)}&url=${encodeURIComponent(SITE+'/#make='+it._enc)}&hashtags=${encodeURIComponent('スタバカスタム')}`}
+function renderMaker(pop){
+  const d=drinkOf(mkState.d),hot=mkState.h;
+  const cats=['フラペチーノ','ラテ','ティー','コーヒー'];
+  $('mkTabs').innerHTML=cats.map(c=>`<button type="button" data-t="${c}" aria-pressed="${c===mkTab}">${c}</button>`).join('');
+  $('mkDrinks').innerHTML=DRINKS.filter(x=>x.cat===mkTab).map(x=>`<button type="button" data-d="${esc(x.name)}" aria-pressed="${x.name===mkState.d}">${x.isNew?'<span class="nw">新作</span>':''}${esc(x.name)}</button>`).join('');
+  const canHot=d&&(d.temp==='both'||d.temp==='hot'),canIce=d&&(d.temp==='both'||d.temp==='ice');
+  $('mkTemp').innerHTML=d&&d.temp==='frap'?'<button type="button" disabled aria-pressed="true">フラペチーノ（冷たい）</button>':`<button type="button" data-h="1" aria-pressed="${!!d&&hot}" ${canHot?'':'disabled'}>ホット</button><button type="button" data-h="0" aria-pressed="${!!d&&!hot}" ${canIce?'':'disabled'}>アイス</button>`;
+  const secs=new Map();
+  OPTS.filter(o=>optVisible(o,d,hot)).forEach(o=>{const a=secs.get(o.sec)||[];a.push(...o.list.map(([l])=>l));secs.set(o.sec,a)});
+  $('mkCustoms').innerHTML=d?[...secs].map(([sec,ls])=>`<div class="mk-c"><p>${esc(sec)}</p><div>${ls.map(l=>{const o=ALL_OPT.get(l),[k,t]=o.self?['self','セルフ']:(o.paid&&!freeChange(d,l))?['paid','有料']:['free','無料'];return `<button type="button" data-c="${esc(l)}" aria-pressed="${mkState.c.includes(l)}">${esc(l.replace(/^セルフの/,''))}<span class="fee ${k}">${t}</span></button>`}).join('')}</div></div>`).join(''):'<p class="mk-tip">先にドリンクをえらんでね</p>';
+  const it=d?mineItem():null;
+  $('mkPrev').innerHTML=it?cupSVG(it,{on:true}):'<svg viewBox="0 -12 120 182"><path d="M22 52 98 52 89 162 31 162Z" fill="none" stroke="var(--line)" stroke-width="4" stroke-dasharray="8 6" stroke-linejoin="round"/></svg>';
+  if(pop&&!RM){const p=$('mkPrev');p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}
+  $('mkName').textContent=d?`${d.temp==='frap'?'':hot?'ホット ':'アイス '}${d.name}${mkState.c.length?' ＋'+mkState.c.length+'個':''}`:'';
+  const n=mkState.c.filter(l=>!ALL_OPT.get(l).self).length;
+  $('mkTip').textContent=n>3?'カスタムが多いときは、混んでいない時間がおすすめ。お店もあなたもラクです。':d&&d.isNew?'新作はサイズが限られることがあります。':'';
+  $('mkGo').disabled=!d;
+}
+function prune(){const d=drinkOf(mkState.d);mkState.c=mkState.c.filter(l=>OPTS.some(o=>optVisible(o,d,mkState.h)&&o.list.some(([x])=>x===l)))}
+function openMaker(){
+  if(!items.length)return;if(!DRINKS.length)buildDrinks();
+  mkFocus=document.activeElement;const d=drinkOf(mkState.d);if(d)mkTab=d.cat;
+  scrim.hidden=false;$('maker').hidden=false;lockScroll(true);requestAnimationFrame(()=>scrim.classList.add('on'));
+  renderMaker();anim($('maker').firstElementChild,[{transform:'translateY(60px)',opacity:0},{transform:'none',opacity:1}],{duration:420,easing:'cubic-bezier(.2,.9,.2,1)'});
+  $('mkClose').focus({preventScroll:true});
+}
+function closeMaker(keep){
+  if($('maker').hidden)return;$('maker').hidden=true;
+  if(!keep){scrim.classList.remove('on');scrim.hidden=true;lockScroll(false);mkFocus&&mkFocus.focus({preventScroll:true})}
+}
+$('makeBtn').addEventListener('click',()=>{buzz(10);openMaker()});
+$('mkClose').addEventListener('click',()=>closeMaker());
+$('mkTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mkTab=b.dataset.t;buzz(6);renderMaker()});
+$('mkDrinks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=drinkOf(b.dataset.d);mkState.d=d.name;mkState.h=d.temp==='hot'?true:d.temp==='both'?mkState.h:false;prune();buzz(8);renderMaker(true)});
+$('mkTemp').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b||b.disabled)return;mkState.h=b.dataset.h==='1';prune();buzz(6);renderMaker(true)});
+$('mkCustoms').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(!b)return;const l=b.dataset.c,o=ALL_OPT.get(l);
+  if(mkState.c.includes(l))mkState.c=mkState.c.filter(x=>x!==l);
+  else{if(o.g)mkState.c=mkState.c.filter(x=>ALL_OPT.get(x).g!==o.g);mkState.c.push(l);sparkAt(b,6)}
+  buzz(6);renderMaker(true)});
+$('mkReset').addEventListener('click',()=>{mkState={d:'',h:false,c:[]};buzz(6);renderMaker()});
+$('mkGo').addEventListener('click',()=>{if(!drinkOf(mkState.d))return;const it=mineItem();closeMaker(true);openSheet(it,$('mkPrev'),$('makeBtn'))});
+
 /* ================= HERO SCENE ================= */
 document.querySelectorAll('[data-split]').forEach((el,k)=>{const base=k*3;el.innerHTML=[...el.textContent].map((c,i)=>`<span class="ch" style="--i:${base+i}">${esc(c)}</span>`).join('')});
 const ING={
@@ -1008,6 +1192,8 @@ const heroPause='IntersectionObserver' in window?new IntersectionObserver(([e])=
 heroPause&&heroPause.observe($('hero'));
 
 function openFromHash(){
+  const mk=location.hash.match(/^#make=([A-Za-z0-9_-]{1,400})$/);
+  if(mk){const st=decodeMake(mk[1]);if(st){mkState=st;if(!sheet.hidden&&cur&&cur._mine&&cur._enc===mk[1])return;if(!sheet.hidden)closeSheet();setTimeout(()=>openSheet(mineItem(),null,$('makeBtn')),RM?0:350)}return}
   const m=location.hash.match(/^#c=([a-z0-9-]+)$/);if(!m)return;
   const it=items.find(x=>x.id===m[1]);if(!it||(cur===it&&!sheet.hidden))return;
   if(!sheet.hidden)closeSheet();
@@ -1030,6 +1216,7 @@ fetch('customs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json
   const url=typeof data.formUrl==='string'&&/^https:\/\//i.test(data.formUrl.trim())?data.formUrl.trim():'';
   $('postBtn').innerHTML=url?`<a class="pbtn press" href="${esc(url)}" target="_blank" rel="noopener noreferrer">投稿フォームを開く<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`:'<span class="pbtn off">投稿フォームは準備中です</span>';
   render(true);heroCups();paint();
+  buildDrinks();loadRank();
   openFromHash();addEventListener('hashchange',openFromHash);
 }).catch(()=>{$('list').innerHTML='<p class="empty">データを読み込めませんでした。時間をおいて再読み込みしてください。</p>'});
 })();
