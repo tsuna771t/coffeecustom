@@ -11,6 +11,7 @@
   - `index.html` … 見た目と動き（ふだんは触らなくてOK）
   - `customs.json` … カスタムの中身。**追加・変更はこのファイルだけ**
   - `_headers` … セキュリティ設定
+  - `barista.js` … ドリンク詳細の「作るところを見る」アニメーション（ミニチュアのバリスタ4人）。**customs.json から自動で工程を組み立てるので、ドリンクやカスタムを足すだけでアニメーションも変わる**（動画ファイルは不要）
   - `voice/` … VOICEVOXで作ったレジ読み上げ音声（女性：冥鳴ひまり／男性：玄野武宏）
 - `tools/update_csp_hash.py` … index.html を変えたあとに実行する（下を参照）
 - `tools/gen_voice.py` … customs.json を変えたあとに実行して、読み上げ音声を作る（下を参照）
@@ -35,6 +36,11 @@
    - 音声がまだないカスタムは、端末の声で代わりに読む
 
 手元で音声を作るときは、VOICEVOXアプリを起動して `python3 tools/gen_voice.py site`（ffmpeg が必要：`brew install ffmpeg`）
+
+## ドリンクのアニメーション（barista.js）
+- 工程は customs.json の `hot`・フラペチーノか・`color`・`customs` の言葉から自動で決まる（氷／紅茶／抹茶／エスプレッソ → ミルク → ホイップ → ソース・チップ・パウダーなど）
+- 知らない言葉のカスタムは「仕上げ（星）」になるだけで止まらない。専用の動きを付けたいときは index.html の `effect()` に言葉を足す（`<script>` を変えるので update_csp_hash.py も実行）
+- **barista.js を変えたら**、index.html の `barista.js?v=日付` の日付も変える（古いものがキャッシュに残らないように。ここは `<script>` の外なのでハッシュ更新は不要）
 
 ## 新作が出たとき
 AIに「スタバの新作を調べて、customs.json に追加案を出して。他サイトの文はコピーせず自分の言葉で」と頼み、確認してから追加。

@@ -278,6 +278,29 @@ footer strong{color:var(--ink)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .cup.steps .fx{opacity:1}
 }
+
+/* ---------- ミニチュア工房（barista.js） ---------- */
+.bs-ov[hidden],.bsopen[hidden]{display:none}
+.bsopen{margin-top:10px;min-height:40px;padding:0 14px;border:0;border-radius:99px;background:var(--esp);color:var(--cream);font-weight:800;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;transition:transform .25s var(--spring)}
+.bsopen:active{transform:scale(.94)}
+.bsopen svg{width:14px;height:14px;flex:none}
+.bs-ov{position:fixed;inset:0;z-index:70;background:rgba(20,10,6,.72);display:grid;place-items:center;padding:12px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));opacity:0;transition:opacity .25s}
+.bs-ov.on{opacity:1}
+.bs-box{width:min(100%,520px);max-height:100%;overflow:auto;background:#2B1B14;color:#F7F1E5;border-radius:24px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px -20px rgba(0,0,0,.8)}
+.bs-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.bs-head p{margin:0;font-size:12px;font-weight:800;color:#C8986B}
+.bs-head h2{margin:0;font-family:var(--disp);font-weight:400;font-size:18px;line-height:1.3}
+#bsCanvas{width:100%;aspect-ratio:1;border-radius:16px;display:block;background:#2B1B14;cursor:pointer}
+.bs-bar{height:6px;background:#3B2216;border-radius:3px;overflow:hidden}
+.bs-bar i{display:block;height:100%;width:0;background:var(--yel)}
+.bs-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.bs-steps li{font-size:13px;padding:4px 10px;border-radius:99px;background:#3B2216;color:#C9B5A8;transition:background-color .2s,color .2s}
+.bs-steps li b{margin-right:4px;color:var(--yel);font-weight:800}
+.bs-steps li.done{color:#F7F1E5}
+.bs-steps li.on{background:var(--yel);color:#2B1B14}
+.bs-steps li.on b{color:#2B1B14}
+.bs-play{min-height:48px;border:0;border-radius:14px;background:var(--yel);color:var(--esp);font-weight:800;font-size:16px;transition:transform .25s var(--spring)}
+.bs-play:active{transform:scale(.96)}
 </style>
 </head>
 <body>
@@ -332,7 +355,7 @@ footer strong{color:var(--ink)}
   <div class="sh-scroll" id="shScroll">
     <div class="sh-top"><button class="iconbtn" id="shClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="unoff">非公式</span></div>
     <div class="stage" id="stage">
-      <div class="cupcol"><div class="bigcup" id="bigcup"></div><div class="plate"></div></div>
+      <div class="cupcol"><div class="bigcup" id="bigcup"></div><div class="plate"></div><button class="bsopen" id="bsOpen" type="button" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>作るところを見る</button></div>
       <div class="sh-title sh-in"><h2 id="shTitle"></h2><p id="shDrink"></p></div>
       <ul class="adds sh-in" id="adds" aria-label="カスタム内容"></ul>
     </div>
@@ -365,6 +388,16 @@ footer strong{color:var(--ink)}
   </div>
 </div>
 
+<div class="bs-ov" id="bsOv" role="dialog" aria-modal="true" aria-labelledby="bsTitle" hidden>
+  <div class="bs-box">
+    <div class="bs-head"><div><p>ミニチュア工房</p><h2 id="bsTitle"></h2></div><button class="iconbtn" id="bsClose" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <canvas id="bsCanvas" role="img" aria-label="ミニチュアのバリスタがこのドリンクを作るアニメーション"></canvas>
+    <div class="bs-bar" aria-hidden="true"><i id="bsBar"></i></div>
+    <ol class="bs-steps" id="bsSteps" aria-label="作る順番"></ol>
+    <button class="bs-play" id="bsPlay" type="button">一時停止</button>
+  </div>
+</div>
+<script src="barista.js?v=20261218-2" defer></script>
 <script>
 (()=>{
 'use strict';
@@ -657,6 +690,7 @@ function openSheet(it,fromEl,focusBack){
   $('shHint').textContent=[fixedSizes(it).length?`この商品のサイズは ${fixedSizes(it).join('・')} のみです。`:it.isNew?'新作はサイズが限られることがあります。':'',isFrap(it)&&!fixedSizes(it).length?'フラペチーノにShortサイズはありません。':'',data.note||''].filter(Boolean).join(' ');
   const bc=$('bigcup');
   bc.innerHTML=cupSVG(it,{on:true,steps:true});
+  window.BaristaShow&&window.BaristaShow.setItem(it,model(it));
   setSize(size,false);
   $('shScroll').scrollTop=0;
   scrim.hidden=false;sheet.hidden=false;sheet.classList.remove('ready');lockScroll(true);
