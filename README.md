@@ -11,7 +11,9 @@
   - `index.html` … 見た目と動き（ふだんは触らなくてOK）
   - `customs.json` … カスタムの中身。**追加・変更はこのファイルだけ**
   - `_headers` … セキュリティ設定
+  - `voice/` … VOICEVOXで作ったレジ読み上げ音声（女性：冥鳴ひまり／男性：玄野武宏）
 - `tools/update_csp_hash.py` … index.html を変えたあとに実行する（下を参照）
+- `tools/gen_voice.py` … customs.json を変えたあとに実行して、読み上げ音声を作る（下を参照）
 - `README.md` … この説明（公開フォルダには入れない）
 
 ## customs.json の項目
@@ -25,8 +27,9 @@
 ## 更新のしかた
 1. `site/` の中を直す（AIに頼むときは「このリポジトリの site/customs.json を直して」）
 2. **index.html の `<script>` を変えたら** `python3 tools/update_csp_hash.py` を実行（忘れるとページが動かなくなる）
-3. GitHub に保存（コミット）
-4. Cloudflare で `site/` の中身を入れ直す
+3. **customs.json を変えたら** VOICEVOXアプリを起動して `python3 tools/gen_voice.py site` を実行（足りない音声だけ作る。ffmpeg が必要：`brew install ffmpeg`）。音声がまだないカスタムは端末の声で読む
+4. GitHub に保存（コミット）
+5. Cloudflare で `site/` の中身を入れ直す
 
 ## 新作が出たとき
 AIに「スタバの新作を調べて、customs.json に追加案を出して。他サイトの文はコピーせず自分の言葉で」と頼み、確認してから追加。
@@ -38,5 +41,6 @@ AIに「スタバの新作を調べて、customs.json に追加案を出して�
 ## 注意
 - スタバのロゴや公式写真は使わない
 - 「非公式」の表示は消さない
+- 読み上げ音声のクレジット（VOICEVOX:冥鳴ひまり／VOICEVOX:玄野武宏）はページ下に必ず残す。声を変えたら表記も変える
 - 値段はよく変わるので「有料／無料」だけ書く
 - APIキーやパスワードはこのリポジトリに入れない

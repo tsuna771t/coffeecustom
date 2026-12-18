@@ -214,6 +214,30 @@ footer strong{color:var(--ink)}
 .big .sz{color:var(--acc)}
 .big.flip{animation:flip .45s var(--spring)}
 @keyframes flip{0%{transform:translateY(8px);opacity:.2}100%{transform:none;opacity:1}}
+.voice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.voice[hidden],.vnote[hidden]{display:none}
+.vbtn{min-height:48px;border-radius:999px;border:2px solid var(--esp);background:var(--bg);color:var(--ink);font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .3s var(--spring),background-color .2s,color .2s}
+@media (prefers-color-scheme:dark){.vbtn{border-color:var(--cream)}}
+.vbtn:active{transform:scale(.92)}
+.vbtn[data-g=f] .vic i{background:#e0567a}
+.vbtn[data-g=m] .vic i{background:#3d7fc4}
+.vbtn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.vbtn[aria-pressed=true] .vic i{background:#fff}
+.vic{display:inline-flex;align-items:center;gap:2px;height:18px}
+.vic i{display:block;width:3px;height:8px;border-radius:2px}
+.vic i:nth-child(2),.vic i:nth-child(3){height:14px}
+.vbtn[aria-pressed=true] .vic i{animation:vbar .9s ease-in-out infinite}
+.vbtn[aria-pressed=true] .vic i:nth-child(2){animation-delay:-.2s}
+.vbtn[aria-pressed=true] .vic i:nth-child(3){animation-delay:-.45s}
+.vbtn[aria-pressed=true] .vic i:nth-child(4){animation-delay:-.65s}
+@keyframes vbar{0%,100%{height:5px}50%{height:18px}}
+.order.speaking{animation:sayPulse 1.2s ease-in-out infinite}
+@keyframes sayPulse{0%,100%{box-shadow:0 6px 0 var(--esp)}50%{box-shadow:0 6px 0 var(--esp),0 0 0 6px color-mix(in srgb,var(--acc) 25%,transparent)}}
+.vbtn{flex-wrap:wrap;line-height:1.15;padding:4px 10px}
+.vbtn .vn{flex-basis:100%;font-size:10px;font-weight:700;opacity:.7;text-align:center}
+.vbtn .vn:empty{display:none}
+.vnote{font-size:12px;color:var(--sub);margin:8px 0 0;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.vbtn[aria-pressed=true] .vic i,.order.speaking{animation:none}}
 .selfnote{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--yel) 35%,var(--card));border-radius:16px;padding:12px 14px;font-size:15px;font-weight:700;margin:0}
 .selfnote svg{width:22px;height:22px;flex:none;margin-top:2px}
 .hint{font-size:13px;color:var(--sub);margin:0}
@@ -295,6 +319,7 @@ footer strong{color:var(--ink)}
 
 <footer class="wrap">
   <p><strong>このサイトはファンが作った非公式サイトです。</strong>スターバックス コーヒー ジャパン株式会社および関連会社とは一切関係ありません。商品名は各社の商標です。イラストはすべてオリジナルです。</p>
+  <p>読み上げ音声：VOICEVOX:冥鳴ひまり／VOICEVOX:玄野武宏</p>
   <p id="note"></p>
   <p id="upd"></p>
 </footer>
@@ -313,7 +338,12 @@ footer strong{color:var(--ink)}
     </div>
     <div class="sh-body sh-in">
       <div><p class="lbl" id="sizeLbl">サイズをえらぶ</p><div class="sizes" id="sizes" role="group" aria-labelledby="sizeLbl"></div></div>
-      <div class="order"><p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>レジで読み上げる</p><p class="big" id="sayText" aria-live="polite"></p></div>
+      <div class="order"><p class="lbl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>レジで読み上げる</p><p class="big" id="sayText" aria-live="polite"></p>
+        <div class="voice" id="voiceRow" role="group" aria-label="AIの声で読み上げ" hidden>
+          <button class="vbtn" type="button" data-g="f" aria-pressed="false"><span class="vic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="vt">女性の声</span><small class="vn"></small></button>
+          <button class="vbtn" type="button" data-g="m" aria-pressed="false"><span class="vic" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="vt">男性の声</span><small class="vn"></small></button>
+        </div>
+        <p class="vnote" id="vNote" hidden></p></div>
       <p class="selfnote" id="selfNote" hidden></p>
       <p class="comment" id="shComment"></p>
       <p class="hint" id="shHint"></p>
@@ -607,6 +637,8 @@ function setSize(s,animate){
   $('bigcup').style.setProperty('--sc',SIZE_SC[size]);
   $('bigcup').style.transform=`scale(${SIZE_SC[size]})`;
   $('copyLbl').textContent='文をコピー';
+  if(speakingG)stopVoice();
+  updateKey();
 }
 $('sizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!allowedSizes(cur).includes(b.dataset.s))return;buzz(6);setSize(b.dataset.s,true)});
 
@@ -649,6 +681,7 @@ function runSteps(){
 }
 function closeSheet(){
   if(sheet.hidden)return;
+  stopVoice();$('vNote').hidden=true;
   stepTimers.forEach(clearTimeout);
   sheet.classList.remove('ready');scrim.classList.remove('on');
   const done=()=>{sheet.hidden=true;scrim.hidden=true;lockScroll(false);if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true})};
@@ -674,6 +707,90 @@ $('copy').addEventListener('click',async e=>{
   if(ok){$('copyLbl').textContent='コピーしました！';buzz([10,40,10]);confetti($('copy'))}
   else{$('copyLbl').textContent='長押しでコピーしてね';const r=document.createRange();r.selectNodeContents($('sayText'));const s=getSelection();s.removeAllRanges();s.addRange(r)}
 });
+/* ================= AI VOICE（端末の音声合成で読み上げ） ================= */
+const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window?speechSynthesis:null;
+const SIZE_KANA={Short:'ショート',Tall:'トール',Grande:'グランデ',Venti:'ベンティ'};
+const READ_FIX={'無脂肪乳':'むしぼうにゅう'}; // tools/gen_voice.py と同じにする
+// VOICEVOXで作った音声（tools/gen_voice.py が voice/ に書き出す）
+let VV=null,curKey='',player=null;
+fetch('voice/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(m=>{
+  if(!m||!Array.isArray(m.keys))return;
+  VV={keys:new Set(m.keys),voices:m.voices||{}};
+  document.querySelectorAll('.vbtn').forEach(b=>{b.querySelector('.vn').textContent=VV.voices[b.dataset.g]||''});
+  $('voiceRow').hidden=false;
+  if(cur)updateKey();
+}).catch(()=>{});
+async function voiceKey(t){
+  if(!crypto.subtle)return '';
+  const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);
+}
+function updateKey(){const t=sayText(cur,size);curKey='';voiceKey(t).then(k=>{if(cur&&sayText(cur,size)===t)curKey=k}).catch(()=>{})}
+// 声の名前で男女を見分ける（iPhone/Mac・Windows/Edge・Android・Chrome）
+const V_F=/kyoko|o-ren|nanami|haruka|ayumi|sayaka|mizuki|aoi|mayu|shiori|naoko|female|女性|google 日本語|x-jab|x-htm/i;
+const V_M=/otoya|hattori|keita|ichiro|daichi|naoki|takumi|male|男性|x-jac|x-jad/i;
+const V_GOOD=/natural|neural|online|enhanced|premium|拡張|プレミアム|network/i;
+let voices=[],speakingG=null;
+function loadVoices(){
+  if(!TTS)return;
+  voices=TTS.getVoices().filter(v=>/^ja([-_]|$)/i.test(v.lang)||/日本語|japanese/i.test(v.name));
+  $('voiceRow').hidden=false;
+}
+const gOf=v=>V_M.test(v.name)&&!/female/i.test(v.name)?'m':V_F.test(v.name)?'f':'';
+const score=v=>(V_GOOD.test(v.name)?10:0)+(v.localService===false?2:0)+(v.default?1:0);
+function pickVoice(g){
+  const best=l=>l.slice().sort((a,b)=>score(b)-score(a))[0];
+  const same=best(voices.filter(v=>gOf(v)===g));
+  if(same)return {v:same,pitch:1,sub:false};
+  // その性別の声がない端末：近い声の高さを変えて代用
+  const other=best(voices.filter(v=>gOf(v)===''))||best(voices);
+  return {v:other||null,pitch:g==='m'?.55:1.45,sub:true};
+}
+function speechText(){let t=sayText(cur,size).replace(/^(Short|Tall|Grande|Venti)/,m=>SIZE_KANA[m]);for(const k in READ_FIX)t=t.split(k).join(READ_FIX[k]);return t}
+function setSpeaking(g){
+  speakingG=g;
+  document.querySelectorAll('.vbtn').forEach(b=>{const on=b.dataset.g===g;b.setAttribute('aria-pressed',on);b.querySelector('.vt').textContent=on?'とめる':(b.dataset.g==='f'?'女性の声':'男性の声')});
+  document.querySelector('.order').classList.toggle('speaking',!!g);
+}
+function stopVoice(){if(player){player.pause();player.onended=player.onerror=null}if(TTS&&(TTS.speaking||TTS.pending))TTS.cancel();setSpeaking(null)}
+function playFile(g){
+  // iPhoneでも音が出るよう、クリックの中で同期的に play() する
+  if(!VV||!curKey||!VV.keys.has(curKey))return false;
+  player=player||new Audio();
+  player.onended=()=>{if(speakingG===g)setSpeaking(null)};
+  player.onerror=()=>{if(speakingG===g){setSpeaking(null);speakTTS(g)}};
+  player.src=`voice/${g}/${curKey}.mp3`;
+  $('vNote').hidden=true;setSpeaking(g);buzz(8);
+  const p=player.play();if(p&&p.catch)p.catch(()=>{if(speakingG===g)setSpeaking(null)});
+  return true;
+}
+function speak(g){
+  if(!cur)return;
+  if(speakingG===g){stopVoice();return}
+  stopVoice();
+  if(playFile(g))return;
+  speakTTS(g);
+}
+function speakTTS(g){
+  if(!TTS)return;
+  TTS.cancel();
+  if(!voices.length)loadVoices();
+  const {v,pitch,sub}=pickVoice(g);
+  const u=new SpeechSynthesisUtterance(speechText());
+  u.lang='ja-JP';if(v)u.voice=v;u.pitch=pitch;u.rate=.95;u.volume=1;
+  u.onend=u.onerror=()=>{if(speakingG===g)setSpeaking(null)};
+  const n=$('vNote');
+  if(!voices.length){n.textContent='この端末に日本語の声が見つかりませんでした。端末の設定で日本語の読み上げ音声を追加すると使えます。';n.hidden=false}
+  else if(sub){n.textContent=`この端末には${g==='m'?'男性':'女性'}の声が入っていないため、別の声の高さを変えて読んでいます。端末の設定で声を追加すると自然になります。`;n.hidden=false}
+  else n.hidden=true;
+  setSpeaking(g);buzz(8);
+  setTimeout(()=>{if(speakingG===g)TTS.speak(u)},60); // cancel直後のspeakが無視されるブラウザ対策
+}
+if(TTS){loadVoices();TTS.addEventListener?.('voiceschanged',loadVoices)}
+$('voiceRow').addEventListener('click',e=>{const b=e.target.closest('.vbtn');if(b)speak(b.dataset.g)});
+addEventListener('pagehide',stopVoice);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopVoice()});
+
 const CONF=['#d42a45','#ffd84d','#ffb4c2','#fff3e2','#8fd16a','#7fc4ff'];
 function confetti(el,n=26){
   if(RM||!el)return;const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
