@@ -1,8 +1,74 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "formUrl": "",
   "note": "有料カスタムは1つにつき+55円が目安（シトラス果肉など+110円のものもあり）。豆乳への変更は無料、スターバックス ラテならオーツ・アーモンドへの変更も無料です。店舗や時期で変わるので、注文時にご確認ください。",
   "items": [
+    {
+      "id": "matcha-tiramisu-frap",
+      "title": "ショット追加で 大人の抹茶ティラミス",
+      "drink": "抹茶 ティラミス フラペチーノ",
+      "hot": false,
+      "category": "フラペチーノ",
+      "tags": [
+        "新作",
+        "ホリデー",
+        "抹茶",
+        "ほろ苦"
+      ],
+      "isNew": true,
+      "limited": true,
+      "since": "2026-11-20",
+      "customs": [
+        {
+          "label": "エスプレッソショット追加",
+          "paid": true
+        },
+        {
+          "label": "抹茶パウダー多め",
+          "paid": false
+        }
+      ],
+      "comment": "コーヒーのほろ苦さを足すと、抹茶とマスカルポーネがぐっとティラミスらしくなる。",
+      "source": "web",
+      "color": "#7FA15A",
+      "flavor": "matcha",
+      "sizes": [
+        "Tall"
+      ]
+    },
+    {
+      "id": "tiramisu-latte-shot",
+      "title": "ワンショット追加で ほろ苦ティラミスラテ",
+      "drink": "ティラミス ラテ",
+      "hot": true,
+      "category": "ラテ",
+      "tags": [
+        "新作",
+        "ホリデー",
+        "あったか",
+        "コーヒー濃いめ"
+      ],
+      "isNew": true,
+      "limited": true,
+      "since": "2026-11-20",
+      "customs": [
+        {
+          "label": "エスプレッソショット追加",
+          "paid": true
+        },
+        {
+          "label": "シロップ少なめ",
+          "paid": false
+        }
+      ],
+      "comment": "ホット限定。甘さを少し引いてコーヒーを足すと、デザート感はそのまま毎日飲みやすい味に。",
+      "source": "web",
+      "color": "#A0785A",
+      "flavor": "coffee",
+      "sizes": [
+        "Tall"
+      ]
+    },
     {
       "id": "strawberry-rouge-frap",
       "title": "ホイップ増しで ルージュをケーキ風に",
@@ -33,7 +99,8 @@
       "flavor": "strawberry",
       "sizes": [
         "Tall"
-      ]
+      ],
+      "limited": true
     },
     {
       "id": "joyful-strawberry-latte",
@@ -66,7 +133,8 @@
       "flavor": "strawberry",
       "sizes": [
         "Tall"
-      ]
+      ],
+      "limited": true
     },
     {
       "id": "earlgrey-choco-frap",
@@ -97,7 +165,8 @@
       "flavor": "chocolate",
       "sizes": [
         "Tall"
-      ]
+      ],
+      "limited": true
     },
     {
       "id": "royal-milk-tea-honey",
@@ -129,7 +198,8 @@
       "flavor": "tea",
       "sizes": [
         "Tall"
-      ]
+      ],
+      "limited": true
     },
     {
       "id": "vanilla-frap-coffee",

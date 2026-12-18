@@ -37,7 +37,7 @@ def drink_name(it):
 
 def allowed_sizes(it):
     fx = [s for s in SIZES if s in (it.get("sizes") or [])] if isinstance(it.get("sizes"), list) else []
-    return fx or [s for s in SIZES if not (is_frap(it) and s == "Short")]
+    return fx or list(SIZES)
 
 def say_text(it, sz):
     order = [re.sub(r"^(.+?)を(少し|多め|少なめ)?入れる$", lambda m: m.group(1) + (m.group(2) or "") + "追加", str(c["label"]))

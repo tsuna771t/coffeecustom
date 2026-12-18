@@ -18,11 +18,12 @@
 - `README.md` … この説明（公開フォルダには入れない）
 
 ## customs.json の項目
-- `"sizes": ["Tall"]` … 選べるサイズを絞る（新作はTallのみ。書かなければ Short〜Venti、フラペチーノは Short なし）
+- `"sizes": ["Tall"]` … 選べるサイズを絞る（新作はTallのみ。書かなければ Short〜Venti。フラペチーノも Short あり）
 - `"color": "#e0324b"` … カップの絵の色（書かなければ自動）
 - `"flavor"` … strawberry / chocolate / matcha / caramel / vanilla / coffee / tea / whitemocha / citrus / other
 - `category` … フラペチーノ / ラテ / ティー / コーヒー
 - `"isNew": true` … 新作。終わったら false に戻す
+- `"limited": true` … 期間限定（「期間限定」タブに出る）。`"until": "2027-01-06"` を書くと「1/6まで」と表示し、日付を過ぎると自動でタブから外れて一覧の下に回る
 - `"source": "user"` + `"author"` … 投稿（運営がOKしたものだけ）
 
 ## 更新のしかた

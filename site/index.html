@@ -97,6 +97,8 @@ main{padding:14px 0 48px}
 .temp{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;border-radius:99px;padding:1px 8px;background:rgba(255,255,255,.85);color:var(--esp)}
 .temp.hot{background:#ffe1cf;color:#7a2d12}
 .temp.ice{background:#dff1ff;color:#0f4a73}
+.newb.lim{background:#7a4cc2}
+.tag.lim{background:#efe6fb;color:#5b2fa3;font-weight:700}
 .newb{position:absolute;bottom:8px;right:8px;font-family:var(--disp);font-size:12px;color:#fff;background:var(--acc);border-radius:99px;padding:2px 8px;transform:rotate(-8deg);animation:nb 2.8s ease-in-out infinite}
 @keyframes nb{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-2deg) scale(1.08)}}
 .cbody{padding:14px 14px 12px;display:flex;flex-direction:column;gap:7px}
@@ -437,6 +439,10 @@ function palette(it){
   return {fl,...FL[fl]};
 }
 const isFrap=it=>/フラペチーノ/.test(it.drink||'')||it.category==='フラペチーノ';
+const TODAY=(()=>{const d=new Date(Date.now()+9*36e5);return d.toISOString().slice(0,10)})();
+const isLimited=it=>!!(it.limited||(it.tags||[]).includes('期間限定'));
+const isEnded=it=>typeof it.until==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(it.until)&&it.until<TODAY;
+const untilTxt=it=>typeof it.until==='string'&&/^\d{4}-(\d{2})-(\d{2})$/.test(it.until)?it.until.replace(/^\d{4}-(\d{2})-(\d{2})$/,(m,a,b)=>`${+a}/${+b}まで`):'';
 
 /* ================= CUSTOM → EFFECT ================= */
 function effect(L){
@@ -571,7 +577,7 @@ function cupSVG(it,opt={}){
 }
 
 /* ================= STATE ================= */
-const FILTERS=['すべて','新作','フラペチーノ','ラテ','ティー','コーヒー','無料だけ','投稿'];
+const FILTERS=['すべて','新作','期間限定','フラペチーノ','ラテ','ティー','コーヒー','無料だけ','投稿'];
 const SIZES=['Short','Tall','Grande','Venti'];
 const SIZE_ML={Short:'240ml',Tall:'350ml',Grande:'470ml',Venti:'590ml'};
 const SIZE_SC={Short:.8,Tall:.9,Grande:1,Venti:1.1};
@@ -586,6 +592,7 @@ let qT;$('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>r
 function hay(it){return [it.title,it.drink,it.category,it.comment,it.author,...(it.tags||[]),...(it.customs||[]).map(c=>c.label)].join(' ').toLowerCase()}
 function passFilter(it,f){
   if(f==='新作')return !!it.isNew;
+  if(f==='期間限定')return isLimited(it)&&!isEnded(it);
   if(['フラペチーノ','ラテ','ティー','コーヒー'].includes(f))return it.category===f;
   if(f==='無料だけ')return !(it.customs||[]).some(c=>c.paid);
   if(f==='投稿')return it.source==='user';
@@ -602,10 +609,10 @@ function buildCard(it){
   const P=palette(it),frap=isFrap(it);
   const el=document.createElement('article');
   el.className='card';el.dataset.id=it.id;el.style.setProperty('--tint',P.t);
-  const tags=[it.source==='user'?`<span class="tag user">投稿${it.author?'・'+esc(it.author):''}</span>`:'',...(it.tags||[]).filter(t=>t!=='新作'&&t!=='投稿').map(t=>`<span class="tag">${esc(t)}</span>`)].join('');
+  const tags=[it.source==='user'?`<span class="tag user">投稿${it.author?'・'+esc(it.author):''}</span>`:'',isLimited(it)?`<span class="tag lim">${isEnded(it)?'販売終了かも':'期間限定'+(untilTxt(it)?'・'+untilTxt(it):'')}</span>`:'',...(it.tags||[]).filter(t=>t!=='新作'&&t!=='投稿'&&t!=='期間限定').map(t=>`<span class="tag">${esc(t)}</span>`)].join('');
   const cs=(it.customs||[]).map(c=>{const [k,l]=feeOf(c);return `<li><span>${esc(c.label)}</span><span class="fee ${k}">${l}</span></li>`}).join('');
   const temp=frap?['ice','フラペ']:it.hot?['hot','HOT']:['ice','ICE'];
-  el.innerHTML=`<div class="cupbox"><span class="temp ${temp[0]}">${temp[1]}</span>${it.isNew?'<span class="newb">NEW</span>':''}${cupSVG(it)}</div>
+  el.innerHTML=`<div class="cupbox"><span class="temp ${temp[0]}">${temp[1]}</span>${it.isNew?'<span class="newb">NEW</span>':isLimited(it)?'<span class="newb lim">限定</span>':''}${cupSVG(it)}</div>
   <div class="cbody"><h3>${esc(it.title)}</h3><div class="drink">${esc(it.drink)}${it.hot&&!frap?'（ホット）':''}</div>${tags?`<div class="tags">${tags}</div>`:''}<ul class="cl">${cs}</ul>${it.comment?`<p class="cm">${esc(it.comment)}</p>`:''}<button class="say" type="button">レジで読み上げる<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>`;
   el.querySelector('.say').setAttribute('aria-label',`${it.title}：レジで読み上げる文を見る`);
   io&&io.observe(el);
@@ -657,11 +664,11 @@ const sheet=$('sheet'),scrim=$('scrim');
 let stepTimers=[];
 function lockScroll(on){document.documentElement.style.overflow=on?'hidden':''}
 const fixedSizes=it=>Array.isArray(it.sizes)?SIZES.filter(s=>it.sizes.includes(s)):[];
-const allowedSizes=it=>{const f=fixedSizes(it);return f.length?f:SIZES.filter(s=>!(isFrap(it)&&s==='Short'))};
+const allowedSizes=it=>{const f=fixedSizes(it);return f.length?f:SIZES};
 function renderSizes(){
-  const frap=isFrap(cur),fx=fixedSizes(cur).length,list=fx?allowedSizes(cur):SIZES;
+  const fx=fixedSizes(cur).length,list=fx?allowedSizes(cur):SIZES;
   $('sizes').style.gridTemplateColumns=`repeat(${list.length},1fr)`;
-  $('sizes').innerHTML=list.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===size}" ${!fx&&frap&&s==='Short'?'disabled aria-label="Short（フラペチーノはなし）"':''}>${s}<small>${SIZE_ML[s]}</small></button>`).join('');
+  $('sizes').innerHTML=list.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===size}">${s}<small>${SIZE_ML[s]}</small></button>`).join('');
 }
 function setSize(s,animate){
   size=s;renderSizes();
@@ -687,7 +694,7 @@ function openSheet(it,fromEl,focusBack){
   $('selfNote').hidden=!self.length;
   $('selfNote').innerHTML=self.length?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M5 9l2 2M19 9l-2 2"/><rect x="6" y="12" width="12" height="9" rx="3"/></svg><span>受け取ったあと自分で：${self.map(esc).join('、')}</span>`:'';
   $('shComment').textContent=it.comment||'';
-  $('shHint').textContent=[fixedSizes(it).length?`この商品のサイズは ${fixedSizes(it).join('・')} のみです。`:it.isNew?'新作はサイズが限られることがあります。':'',isFrap(it)&&!fixedSizes(it).length?'フラペチーノにShortサイズはありません。':'',data.note||''].filter(Boolean).join(' ');
+  $('shHint').textContent=[fixedSizes(it).length?`この商品のサイズは ${fixedSizes(it).join('・')} のみです。`:it.isNew?'新作はサイズが限られることがあります。':'',isLimited(it)?(isEnded(it)?'期間限定のため、販売が終わっている可能性があります。':'期間限定'+(untilTxt(it)?'（'+untilTxt(it)+'の予定）':'')+'。なくなり次第終了することがあります。'):'',isFrap(it)&&!fixedSizes(it).length?'フラペチーノのShortはメニューに載っていないことがあるので、レジで「ショートで」と伝えてください。':'',data.note||''].filter(Boolean).join(' ');
   const bc=$('bigcup');
   bc.innerHTML=cupSVG(it,{on:true,steps:true});
   window.BaristaShow&&window.BaristaShow.setItem(it,model(it));
@@ -920,7 +927,7 @@ fetch('customs.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json
   data=d&&typeof d==='object'?d:{};
   items=(Array.isArray(data.items)?data.items:[]).filter(it=>it&&typeof it==='object').map((it,i)=>({...it,id:String(it.id||'item-'+i),customs:Array.isArray(it.customs)?it.customs.filter(c=>c&&typeof c==='object'):[],tags:Array.isArray(it.tags)?it.tags:[]}));
   items.forEach(it=>it._hay=hay(it));
-  items.sort((a,b)=>(b.isNew-a.isNew)||String(b.since||'').localeCompare(String(a.since||'')));
+  items.sort((a,b)=>(isEnded(a)-isEnded(b))||(b.isNew-a.isNew)||String(b.since||'').localeCompare(String(a.since||'')));
   // counts on chips
   for(const b of $('chips').children){const n=items.filter(it=>passFilter(it,b.dataset.f)).length;b.querySelector('i').textContent=n}
   $('note').textContent=data.note||'';
