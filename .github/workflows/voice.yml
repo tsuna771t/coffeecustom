@@ -1,0 +1,85 @@
+# customs.json を GitHub に保存すると、足りない読み上げ音声を VOICEVOX で作って site/voice/ に追加する
+# 手動で動かすとき：GitHub の「Actions」→「読み上げ音声を作る」→「Run workflow」
+name: 読み上げ音声を作る
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/customs.json
+      - tools/gen_voice.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voice
+  cancel-in-progress: false
+
+env:
+  VOICEVOX_CORE: "0.17.1"
+  VOICEVOX_ORT: "1.23.2"
+  VVM_COMMIT: "2c47eb0db00acf5a6dbcc3a6e887d726f9b04d5d"
+
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ffmpeg を入れる
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: VOICEVOX の部品をキャッシュから戻す
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/vv
+          key: vv-${{ env.VOICEVOX_CORE }}-${{ env.VOICEVOX_ORT }}-${{ env.VVM_COMMIT }}-${{ hashFiles('tools/gen_voice.py') }}
+
+      - name: VOICEVOX の部品をダウンロード
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          set -eu
+          mkdir -p ~/vv/vvms && cd ~/vv
+          curl -fsSL -o core.whl "https://github.com/VOICEVOX/voicevox_core/releases/download/${VOICEVOX_CORE}/voicevox_core-${VOICEVOX_CORE}-cp310-abi3-manylinux_2_34_x86_64.whl"
+          curl -fsSL "https://github.com/VOICEVOX/onnxruntime-builder/releases/download/voicevox_onnxruntime-${VOICEVOX_ORT}/voicevox_onnxruntime-linux-x64-${VOICEVOX_ORT}.tgz" | tar xz
+          curl -fsSL https://github.com/r9y9/open_jtalk/releases/download/v1.11.1/open_jtalk_dic_utf_8-1.11.tar.gz | tar xz
+          # gen_voice.py の VOICES で使っている声のモデルだけ取る
+          for f in $(python3 -c "import sys;sys.path.insert(0,'$GITHUB_WORKSPACE/tools');import gen_voice as g;print(' '.join(sorted({v['vvm'] for v in g.VOICES.values()})))"); do
+            curl -fsSL -o "vvms/$f" "https://raw.githubusercontent.com/VOICEVOX/voicevox_vvm/${VVM_COMMIT}/vvms/$f"
+          done
+          mv core.whl "voicevox_core-${VOICEVOX_CORE}-cp310-abi3-manylinux_2_34_x86_64.whl"
+
+      - name: 音声を作る
+        run: |
+          set -eu
+          pip install -q ~/vv/voicevox_core-*.whl
+          python tools/gen_voice.py site --core \
+            --ort ~/vv/voicevox_onnxruntime-linux-x64-${VOICEVOX_ORT}/lib/libvoicevox_onnxruntime.so.${VOICEVOX_ORT} \
+            --dic ~/vv/open_jtalk_dic_utf_8-1.11 \
+            --vvm ~/vv/vvms
+
+      - name: できた音声を GitHub に保存
+        run: |
+          set -eu
+          git add site/voice
+          if git diff --cached --quiet; then echo "新しい音声はありませんでした"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "読み上げ音声を自動で追加"
+          git push
+
+      - name: Cloudflare に入れる用の site を用意
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: |
+            site
+            !site/.DS_Store
+          retention-days: 30

@@ -27,9 +27,14 @@
 ## 更新のしかた
 1. `site/` の中を直す（AIに頼むときは「このリポジトリの site/customs.json を直して」）
 2. **index.html の `<script>` を変えたら** `python3 tools/update_csp_hash.py` を実行（忘れるとページが動かなくなる）
-3. **customs.json を変えたら** VOICEVOXアプリを起動して `python3 tools/gen_voice.py site` を実行（足りない音声だけ作る。ffmpeg が必要：`brew install ffmpeg`）。音声がまだないカスタムは端末の声で読む
-4. GitHub に保存（コミット）
-5. Cloudflare で `site/` の中身を入れ直す
+3. GitHub に保存（コミット）
+   - **customs.json を保存すると、足りない読み上げ音声を GitHub が自動で作って `site/voice/` に追加する**（`.github/workflows/voice.yml`、数分かかる）
+   - 進み具合は GitHub の「Actions」タブで見られる。緑のチェックになったら完了
+4. 音声の自動追加が終わってから、Cloudflare で `site/` の中身を入れ直す
+   - Actions の実行結果ページ下の「site」から、音声入りの `site` をまとめてダウンロードできる
+   - 音声がまだないカスタムは、端末の声で代わりに読む
+
+手元で音声を作るときは、VOICEVOXアプリを起動して `python3 tools/gen_voice.py site`（ffmpeg が必要：`brew install ffmpeg`）
 
 ## 新作が出たとき
 AIに「スタバの新作を調べて、customs.json に追加案を出して。他サイトの文はコピーせず自分の言葉で」と頼み、確認してから追加。
